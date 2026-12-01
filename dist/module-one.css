@@ -49,3 +49,9 @@ details.settings-step[data-step-state="locked"],details.settings-step[data-step-
 details.settings-step[data-step-state="locked"]>summary{cursor:not-allowed}
 details.settings-step[data-step-state="locked"]>summary>*,details.settings-step[data-step-state="locked"]>summary::after{opacity:.5}
 details.settings-step[data-step-state="locked"] .step-state::before{content:"";display:inline-block;width:10px;height:11px;margin-right:6px;vertical-align:-1px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 11V8a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1zm2 0h6V8a3 3 0 0 0-6 0z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 11V8a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1zm2 0h6V8a3 3 0 0 0-6 0z'/%3E%3C/svg%3E") center/contain no-repeat}
+
+/* Chapter 1 · mission 5 (ID 4): bio prompt inputs and the missing-field highlight */
+.profile-bio-inputs{margin-top:22px;padding-top:18px;border-top:1px solid #ece7f2}
+.profile-bio-inputs h4{margin:0 0 4px;font-size:16px;line-height:1.35}
+.profile-bio-inputs>.note{margin-top:0}
+.field .field-missing,.field .field-missing:focus{border-color:#c96a7c;box-shadow:0 0 0 3px #c96a7c24}
