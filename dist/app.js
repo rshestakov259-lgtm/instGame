@@ -129,6 +129,7 @@ function invalidField(i){
  if(i>=18&&i<42){const issue=workshopIssue(i);if(issue)return issue;return state.fields['check_'+i]?null:['check_'+i,'Подтверди выполнение задания.'];}
  if(i>=12&&i<=17)return state.fields["check_"+i]?null:["check_"+i,"Подтверди выполнение задания."];
  if(i===11){const miss=chapterTwoChecks.find(([k])=>!state.fields[k]);if(miss)return miss}
+ if(i===10){const miss=m10StepKeys.find(k=>!state.fields[k]);return miss?[miss,'Отметь все 4 шага чеклиста, чтобы завершить миссию.']:null}
  if(i>=6&&i<42){if(!optionalAnswer(i)&&!String(state.fields['answer_'+i]||'').trim())return ['answer_'+i,'Запиши результат практики.'];if(!state.fields['check_'+i])return ['check_'+i,'Подтверди выполнение задания.'];return null;}
  const f=state.fields, text=k=>typeof f[k]==='string'&&f[k].trim();
  const need=(k,message)=>[k,message];

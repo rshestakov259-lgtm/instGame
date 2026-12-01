@@ -390,7 +390,8 @@ async function walkCourse(page, baseURL, runName, issues, decodeMp4) {
           assert.ok((await app.locator('.work-carried').innerText()).includes(experiment.experimentDecision));
           break;
       }
-      if (number >= 7) await check(`check_${number - 1}`);
+      if (number === 11) for (let n = 1; n <= 4; n++) await check('m10_step_' + n);
+      else if (number >= 7) await check(`check_${number - 1}`);
       await complete();
       assert.equal(await app.locator('#fieldError').count(), 0, await page.locator('#toast').innerText());
       await text(reward, 'Миссия пройдена');
