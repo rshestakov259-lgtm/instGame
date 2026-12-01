@@ -41,3 +41,11 @@ details.settings-step>.screen-guide+.screen-guide{border-top:1px solid #ece7f2}
 .content-block .security-copy p{margin:0}
 .content-block .security-copy .security-why{margin-top:12px;padding:12px 14px;border-left:3px solid var(--green);border-radius:10px;background:#f0faf5}
 @media (max-width:560px){.content-block .security-step{grid-template-columns:1fr;gap:14px}.security-step .annotated-screen{max-width:220px;margin:0 auto}}
+
+/* Chapter 1 · mission «Собери настройки»: sequential lock states (data-step-state = done | current | locked) */
+details.settings-step>summary{scroll-margin:100px 0 24px}
+details.settings-step[data-step-state="current"]{border-color:#cdb8ec}
+details.settings-step[data-step-state="locked"],details.settings-step[data-step-state="locked"]>summary{background:#faf8fc}
+details.settings-step[data-step-state="locked"]>summary{cursor:not-allowed}
+details.settings-step[data-step-state="locked"]>summary>*,details.settings-step[data-step-state="locked"]>summary::after{opacity:.5}
+details.settings-step[data-step-state="locked"] .step-state::before{content:"";display:inline-block;width:10px;height:11px;margin-right:6px;vertical-align:-1px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 11V8a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1zm2 0h6V8a3 3 0 0 0-6 0z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 11V8a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1zm2 0h6V8a3 3 0 0 0-6 0z'/%3E%3C/svg%3E") center/contain no-repeat}
