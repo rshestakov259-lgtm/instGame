@@ -63,9 +63,9 @@ const lessons=[
  'Высокое качество исходника полезно только если монтаж и экспорт сохранили читаемость. При заметном размытии проверь исходный файл и параметры экспорта. Не пытайся исправить плохой фокус простым увеличением разрешения.',
  'Запиши результат проверки файла и исправления, если они понадобились.'],
  ['Опубликуй и проверь результат','Последняя проверка - уже в профиле.',
- 'Добавь ролик, вставь описание и выбери обычную или пробную публикацию, если переключатель доступен. После выхода открой публикацию, проверь звук, хук и полный текст. Сохрани ссылку и время выхода.',
+ 'Добавь ролик, вставь описание и выбери обычную или пробную публикацию, если переключатель доступен. После выхода проверь звук, хук и полный текст. Если пока не хочешь публиковать, открой сохранённый файл или черновик и проверь тот же комплект.',
  'Для нишевого аккаунта автор оставляет специальные и разговорные материалы в основной сетке, а ролики на охваты - в разделе Reels, используя доступное управление отображением. Не путай скрытие из сетки с удалением публикации. Перенос успешного пробного ролика рассмотрим отдельно.',
- 'Вставь ссылку на первый ролик и отметь, как он отображается в профиле.'],
+ 'Запиши ссылку и время выхода или сохрани название проверенного файла или черновика.'],
  ['Устрани ошибки публикации','Подготовься к типовым сбоям.',
  'Если описание обрезалось, открой редактирование публикации и вставь сохранённый текст повторно. Если оно совсем не вставляется, проверь длину и попробуй более короткую версию. Сверь результат после сохранения. Исходный текст держи в заметках.',
  'В моей практике встречалось ограничение примерно четырьмя пробными роликами в день. Это наблюдение, а не универсальный лимит. Не пытайся обходить сообщение платформы: зафиксируй его, проверь статус аккаунта и используй доступный режим. При техническом сбое сохрани скриншот, версию приложения и время.',
@@ -76,7 +76,7 @@ const lessons=[
  'Запиши выбранный режим и причину, почему он подходит сейчас.'],
  ['Наращивай объём постепенно','Создай повторяемую последовательность.',
  'В одном режиме я начинаю с 3 роликов в день и добавляю по одному до 10. В смешанном - с 3 обычных и 3 пробных, затем по одному в каждом режиме до 9 + 9. После выхода на рабочий объём количество пробных чередуется: выбирай его сам, не повторяя вчерашнее число.',
- 'Числа 5, 7, 9 и 10 - примеры чередования, а не обязательная последовательность. В основной части смешанного плана остаётся 9 роликов: например, 4 своих специальных и 5 по методу. Все публикации должны быть самостоятельными. Платформа не подтверждает, что чередование количества защищает охваты.',
+ 'Календарь доводит смешанный план до 9 обычных и 9 пробных. В плане любого дня с пробными роликами можно указать своё число: например, после 9 запланировать 5, а на следующий день 7. В основной части смешанного плана остаётся 9 роликов: например, 4 своих специальных и 5 по методу. Платформа не подтверждает, что чередование количества защищает охваты.',
  'Составь план первых трёх дней для выбранного режима.'],
  ['Распредели работу на день','Подготовка партиями облегчает регулярность.',
  'По моей схеме публикации удобно разделить на утро, день и вечер. Выбери посильные окна. Если по своим данным видишь заметно более сильное время, можно проверить публикации в нём с интервалом около 10 минут и сравнить результаты.',
@@ -97,7 +97,7 @@ const lessons=[
  ['Собери данные','Смотри на публикации в одинаковом возрасте.',
  'Для выбранных роликов запиши тему, хук, дату, режим, просмотры, реакции и доступные сведения о неподписчиках. Сравнивай, например, первые 72 часа каждого ролика. Не смешивай свежий выпуск и материал, который набирал месяц.',
  'Просмотры, охваченные аккаунты и подписки - разные показатели. Сохраняй название метрики именно так, как оно указано в статистике. Рост просмотров без подписок может означать, что тема привлекает внимание, но связь с блогом недостаточно ясна.',
- 'Составь таблицу хотя бы трёх роликов: ссылка, возраст, тема, просмотры и доступные реакции.'],
+ 'Сравни три своих ролика или пройди разбор на учебных данных, если пока мало публикаций.'],
  ['Найди работающие темы','Ищи повторяющийся сигнал.',
  'Если в течение двух недель периодически появляются ролики выше 10 000 просмотров, я предлагаю внимательнее разобрать их темы. Посмотри, что объединяет удачные материалы: конфликт, пример, тон, аудитория. Подготовь несколько новых раскрытий этой темы.',
  'Порог 10 000 - ориентир метода, а не универсальная граница успеха. Для маленького и большого аккаунта результат будет разным. Не уходи только в одну тему: оставляй часть публикаций для новых гипотез.',
@@ -302,10 +302,17 @@ function materials() {
 }
 
 
-function calendarPlan(day,mode,repeat=false){const d=repeat?day+30:day;if(mode==='both')return {main:Math.min(d+2,9),trial:d<=7?d+2:[7,5,10,9][(d-8)%4]};return {main:mode==='main'?Math.min(d+2,10):0,trial:mode==='trial'?Math.min(d+2,10):0}}
+function calendarPlan(day,mode,repeat=false,trialPlan){
+  const target=Math.min(day+(repeat?30:0)+2,mode==='both'?9:10);
+  return {main:mode==='trial'?0:target,trial:mode==='main'?0:isCount(trialPlan)?Number(trialPlan):target};
+}
 function cycles(){
   return Object.keys(state.fields).filter(k=>/^cal_(?:\d+|[a-z0-9]+-[a-f0-9]{32})_start$/.test(k)&&KadrState.validDate(state.fields[k]))
     .map(k=>k.split('_')[1]).sort((a,b)=>a.includes('-')===b.includes('-')?(a.includes('-')?a.localeCompare(b):Number(a)-Number(b)):(a.includes('-')?1:-1));
+}
+function selectedCycle(ids=cycles()){
+  const id=String(state.fields.cal_selected);
+  return ids.includes(id)?id:ids.at(-1);
 }
 function newCycleId(){
   return Date.now().toString(36).padStart(10,'0')+'-'+crypto.randomUUID().replaceAll('-','');
@@ -313,7 +320,7 @@ function newCycleId(){
 function calendarDate(start,offset){const d=new Date(start+'T12:00:00');d.setDate(d.getDate()+offset);return KadrState.dateKey(d)}
 function calendar() {
   const all=cycles();
-  const id=all.includes(String(state.fields.cal_selected)) ? String(state.fields.cal_selected) : all.at(-1);
+  const id=selectedCycle(all);
   const key='cal_'+id+'_', repeat=!!state.fields[key+'repeat'], length=repeat?30:60;
   const day=Math.min(length,Math.max(1,Math.trunc(Number(state.fields[key+'day']))||1));
   const start=state.fields[key+'start'];
@@ -324,7 +331,11 @@ function calendar() {
   if(!id){body.innerHTML=`<section class="empty-calendar start-cycle"><div><h2>Первый цикл публикаций</h2><p>Укажи дату старта и выбери обычные Reels, пробные или оба формата. Для каждого дня появится свой план.</p><button class="primary" id="newCycle">Создать первый цикл</button></div><div class="calendar-sample" aria-hidden="true">${Array.from({length:14},(_,j)=>`<i>${j+1}</i>`).join('')}</div></section>`;return;}
   state.fields.cal_selected=id;
   const mode=['main','trial','both'].includes(state.fields[key+'mode'])?state.fields[key+'mode']:'main';
-  const plan=calendarPlan(day,mode,repeat), date=calendarDate(start,day-1), dk=key+'d'+day+'_';
+  const date=calendarDate(start,day-1), dk=key+'d'+day+'_';
+  const defaultTrial=calendarPlan(day,mode,repeat).trial;
+  const plan=calendarPlan(day,mode,repeat,state.fields[dk+'trial_plan']);
+  const trialPlanInput=mode==='main'?'':field(dk+'trial_plan','Мой план пробных на этот день',String(defaultTrial),'number')+
+    '<p id="calendarTrialPlanStatus" class="note" role="status">'+trialPlanMessage(state.fields[dk+'trial_plan'])+'</p>';
   const completed=Array.from({length},(_,i)=>!!state.fields[key+'d'+(i+1)+'_done']).filter(Boolean).length;
   const offset=(new Date(start+'T12:00:00').getDay()+6)%7;
   const days=Array.from({length},(_,i)=>{
@@ -333,8 +344,18 @@ function calendar() {
     return `<button data-day="${number}" aria-pressed="${number===day}" class="${number===day?'selected':''} ${done?'day-complete':''}" aria-label="${label}"><small>${iso.slice(5).split('-').reverse().join('.')}</small><b>${number}</b><span>${done?icon('check'):''}</span></button>`;
   }).join('');
   body.innerHTML=`<div class="calendar-layout"><section class="calendar-board"><div class="panel-heading"><h2>${repeat?'Повторение второго месяца':'60 дней практики'}</h2><span class="pill">${completed} / ${length}</span></div><p class="note">${{main:'Обычные Reels',trial:'Пробные Reels',both:'Обычные и пробные Reels'}[mode]}</p><div class="calendar-weekdays" aria-hidden="true">${['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(d=>`<span>${d}</span>`).join('')}</div><div class="calendar-grid">${'<i class="day-spacer" aria-hidden="true"></i>'.repeat(offset)}${days}</div></section>
-    <section class="settings-card day-editor"><span class="small-label">День ${day} · ${date.split('-').reverse().join('.')}</span><h2>${day<=14&&!repeat?'Входим в ритм':'Продолжаем практику'}</h2><div class="day-target"><span><b>${plan.main}</b>обычных</span><span><b>${plan.trial}</b>пробных</span></div><p class="note">План Романа. Подстрой объём под доступные режимы и качество роликов.</p><div class="day-counts">${field(dk+'main','Опубликовано обычных','0','number')}${field(dk+'trial','Опубликовано пробных','0','number')}</div><p class="note">Если роликов этого типа не было, введи 0. Перевод пробного в общий показ не считается новой публикацией.</p>${area(dk+'note','Заметка дня','Какие темы ты проверяешь?')}<button class="primary" id="markDay" data-key="${dk}">${state.fields[dk+'done']?'Обновить отметку':'Отметить день'}</button>${state.fields[dk+'done']?`<button class="quiet" id="unmarkDay" data-key="${dk}">Снять отметку</button>`:''}</section></div>`;
+    <section class="settings-card day-editor"><span class="small-label">День ${day} · ${date.split('-').reverse().join('.')}</span><h2>${day<=14&&!repeat?'Входим в ритм':'Продолжаем практику'}</h2><div class="day-target"><span><b>${plan.main}</b>обычных</span><span><b id="calendarTrialTarget" data-default="${defaultTrial}">${plan.trial}</b>пробных</span></div><p class="note">План на день. Подстрой темп под запас готовых роликов.</p>${trialPlanInput}<div class="day-counts">${field(dk+'main','Опубликовано обычных','0','number')}${field(dk+'trial','Опубликовано пробных','0','number')}</div><p class="note">Если роликов этого типа не было, введи 0. Перевод пробного в общий показ не считается новой публикацией.</p>${area(dk+'note','Заметка дня','Какие темы ты проверяешь?')}<button class="primary" id="markDay" data-key="${dk}">${state.fields[dk+'done']?'Обновить отметку':'Отметить день'}</button>${state.fields[dk+'done']?`<button class="quiet" id="unmarkDay" data-key="${dk}">Снять отметку</button>`:''}</section></div>`;
 }
+
+function trialPlanMessage(value,badInput=false){
+  return badInput||(hasValue(value)&&!isCount(value))?'Укажи целое число пробных, включая 0.':'Оставь поле пустым, если подходит план Романа.';
+}
+document.addEventListener('input',e=>{
+  if(current!=='calendar'||!e.target.dataset.field?.endsWith('_trial_plan'))return;
+  const target=document.querySelector('#calendarTrialTarget'), value=e.target.value;
+  target.textContent=isCount(value)?Number(value):target.dataset.default;
+  document.querySelector('#calendarTrialPlanStatus').textContent=trialPlanMessage(value,e.target.validity?.badInput);
+});
 
 function newCycle(repeat){const last=state.fields.cal_selected||cycles().at(-1);const previousMode=state.fields['cal_'+last+'_mode'];document.querySelector('#rewardContent').innerHTML=`<button id="closeReward" class="modal-close" aria-label="Закрыть"><svg class="icon ui-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button><span class="tiny">${repeat?'ЕЩЁ 30 ДНЕЙ':'НОВЫЙ СТАРТ'}</span><h2>${repeat?'Повторяем второй месяц':'Настроим календарь'}</h2><p>Предыдущие циклы сохранятся. Новый цикл начнётся с выбранной даты.</p><label class="field">Дата начала<input id="cycleStart" type="date" value="${dayKey()}"></label><label class="field">Режим<select id="cycleMode"><option value="main">Только обычный</option><option value="trial">Только пробный</option><option value="both">Обычный + пробный</option></select></label><button class="primary" id="createCycle" data-repeat="${repeat?'1':'0'}">Создать ${repeat?'30':'60'} дней</button>`;openDialog('reward');document.querySelector('#cycleMode').value=repeat&&['main','trial','both'].includes(previousMode)?previousMode:selectedMode();}
 function downloadJSON(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'kadr',version:2,state},null,2)],{type:'application/json'}));a.download='kadr-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
@@ -459,8 +480,13 @@ document.addEventListener('click',e=>{const b=e.target.closest('button[data-m3-c
 const m3Numbers={'два':2,'две':2,'три':3,'четыре':4,'пять':5,'шесть':6,'семь':7,'восемь':8,'девять':9,'десять':10};
 function m3Promise(hook){const t=String(hook||'').toLowerCase();const d=/(^|[^\d])(\d{1,2})(?!\d)/.exec(t);if(d&&+d[2]>=2&&+d[2]<=10)return +d[2];for(const [w,n] of Object.entries(m3Numbers))if(new RegExp('(^|[^а-яё])'+w+'($|[^а-яё])').test(t))return n;return 0}
 function m3Items(text){return new Set((String(text).match(/(?:[1-9]️?⃣|\u{1F51F})/gu)||[]).map(x=>x[0]==='\u{1F51F}'||x.startsWith('\uD83D')?'10':x[0])).size}
-function m3Checks(caption,hook){const t=String(caption||''),n=Array.from(t).length,paras=t.trim().split(/\n\s*\n/),last=paras[paras.length-1]||'',promise=m3Promise(hook),items=m3Items(t);
- const out=[[n>0&&n<=1920?'ok':'bad',n?`${n} / 1 920 символов`+(n>1920?` - сократи на ${n-1920}`:''):'0 / 1 920 символов',1],
+function captionLengthCheck(caption){
+  const length=Array.from(caption).length, limit=1920;
+  return {length,limit,excess:Math.max(0,length-limit)};
+}
+function m3Checks(caption,hook){const t=String(caption||''),paras=t.trim().split(/\n\s*\n/),last=paras[paras.length-1]||'',promise=m3Promise(hook),items=m3Items(t);
+ const {length,excess}=captionLengthCheck(t);
+ const out=[[length>0&&!excess?'ok':'bad',`${length} / 1 920 символов`+(excess?` - сократи на ${excess}`:''),1],
  [/[—–]/.test(t)?'bad':'ok',/[—–]/.test(t)?'Есть длинные тире - замени на короткое -':'Только короткие тире',4],
  [/\*\*|__|```|^\s*#{1,6}\s/m.test(t)?'bad':'ok',/\*\*|__|```|^\s*#{1,6}\s/m.test(t)?'Есть разметка Markdown: звёздочки или решётки':'Нет разметки Markdown',4],
  [/@(твой|мой)_ник/i.test(t)?'bad':'ok',/@(твой|мой)_ник/i.test(t)?'Остался шаблон ника - поставь свой':'Шаблон ника заменён',4],

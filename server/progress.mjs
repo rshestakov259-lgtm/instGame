@@ -34,7 +34,10 @@ async function readBoundedBody(request) {
 
 async function progress(request, env) {
   const account = request.headers.get('oai-authenticated-user-id');
-  if (!account) return json({ account: null }, 401);
+  if (!account) {
+    const allowGuest = request.method === 'GET' && new URL(request.url).searchParams.get('allowGuest') === '1';
+    return json({ account: null }, allowGuest ? 200 : 401);
+  }
   if (!['GET', 'PUT'].includes(request.method)) return json({ error: 'method' }, 405);
   const db = env.DB;
   async function current(status = 200) {

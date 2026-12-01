@@ -75,9 +75,19 @@ function lessonExtras(i) {
 
 
 const preflightItems=['Хук понятен и виден от начала до конца','Описание выполняет обещание хука; факты проверены','Кадр и звук можно использовать','Текст не перекрыт интерфейсом в предпросмотре','Готовый файл просмотрен со звуком','Выбран нужный аккаунт и режим публикации','Исходник и описание сохранены отдельно'];
+function resetChangedPreflight(hook,caption){
+  const f=state.fields;
+  if(String(hook??'')!==String(f.flightHook??'')){
+    for(const i of [0,1,3,4])f['flightCheck_'+i]=false;
+  }
+  if(String(caption??'')!==String(f.flightCaption??'')){
+    for(const i of [1,6])f['flightCheck_'+i]=false;
+  }
+}
 function preflight() {
+  syncMontagePreflight();
   app.innerHTML=screenIntro('flight','Проверка ролика','Посмотри, как читается хук в вертикальном кадре, и проверь готовность ролика к публикации.','',pin(4))+
-    `<div class="preflight-layout"><section class="content-block flight-edit"><h2>Текст ролика</h2>${area('flightHook','Хук на видео','Одна понятная мысль')}${area('flightCaption','Описание ролика','Что обещает хук и как ты раскрываешь эту мысль?')}<p id="flightCount" class="note"></p><button class="secondary" id="copyFlight">Скопировать комплект</button></section>
+    `<div class="preflight-layout"><section class="content-block flight-edit"><h2>Текст ролика</h2>${area('flightHook','Хук на видео','Одна понятная мысль')}${area('flightCaption','Описание ролика','Что обещает хук и как ты раскрываешь эту мысль?')}<p id="flightCount" class="note" role="status"></p><button class="secondary" id="copyFlight">Скопировать комплект</button></section>
     <figure class="flight-monitor"><div class="monitor-bar"><b>Предпросмотр</b><span>9 : 16</span></div><div class="phone-mock"><div class="phone-picture" aria-hidden="true"></div><div id="flightPreview"></div><small>Зона подписи</small></div><figcaption>Учебный кадр. Расположение текста и кнопок проверь в приложении перед публикацией.</figcaption></figure></div>
     <section class="content-block flight-checklist"><div class="list-head"><h2>Проверка готовности</h2><span id="flightTally" class="folio-counter"></span></div><progress id="flightProgress" max="7" value="0" aria-label="Выполнено проверок"></progress><div class="flight-checks">${preflightItems.map((item,i)=>check('flightCheck_'+i,item)).join('')}</div><p id="flightStatus" role="status"></p><div class="actions"><button class="primary" data-view="calendar">Перейти к календарю</button><button class="quiet" id="resetFlight">Снять отметки для следующего ролика</button></div></section>`;
   updatePreflight();
@@ -85,8 +95,17 @@ function preflight() {
 function updatePreflight() {
   const h=String(state.fields.flightHook||''),c=String(state.fields.flightCaption||'');
   document.querySelector('#flightPreview').textContent=h||'Здесь появится твой хук';
-  document.querySelector('#flightCount').textContent=`Хук: ${Array.from(h).length} символов · описание: ${Array.from(c).length}.`;
-  const n=preflightItems.filter((_,i)=>state.fields['flightCheck_'+i]).length;
+  const {length,limit,excess}=captionLengthCheck(c);
+  const captionMessage=excess?` Сократи описание. Превышение в символах: ${excess}.`:c.trim()?'':' Вставь описание, чтобы проверить его перед выходом.';
+  document.querySelector('#flightCount').textContent=`Символы в хуке: ${Array.from(h).length}. Описание: ${length} из ${limit.toLocaleString('ru')}.`+captionMessage;
+  const n=preflightItems.filter((_,i)=>{
+    const key='flightCheck_'+i;
+    const disabled=(i===0&&!h.trim())||(i===1&&(!c.trim()||excess>0));
+    const checked=!disabled&&Boolean(state.fields[key]);
+    const input=document.querySelector('[data-field="'+key+'"]');
+    if(input){input.disabled=disabled;input.checked=checked;}
+    return checked;
+  }).length;
   document.querySelector('#flightTally').textContent=n+' / '+preflightItems.length;
   document.querySelector('#flightProgress').value=n;
   document.querySelector('#flightStatus').textContent=n===7?'7 / 7. Проверка завершена. Можно перейти к публикации.':`${n} / 7. Осталось проверить: ${7-n}.`;
@@ -94,7 +113,13 @@ function updatePreflight() {
 
 function reportText(){return `ОШИБКА\nПриложение: ${state.fields.reportApp||'—'}\nУстройство и версия ОС: ${state.fields.reportDevice||'—'}\nВерсия приложения: ${state.fields.reportVersion||'—'}\nЧто сделал и что произошло: ${state.fields.reportSteps||'—'}\nОжидаемый результат: ${state.fields.reportExpected||'—'}\nВремя и часовой пояс: ${state.fields.reportTime||'—'}\nЧто уже проверил: ${state.fields.reportTried||'—'}\n\nПриложите скриншот без паролей, кодов и личных переписок.`}
 function showReport(){document.querySelector('#rewardContent').innerHTML=`<button id="closeReward" class="modal-close" aria-label="Закрыть"><svg class="icon ui-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button><h2>Отчёт, который понятен поддержке</h2><p>Заполни и скопируй. Ничего не отправляется автоматически.</p>${select('reportApp','Где ошибка?',['Кадр','Instagram','Edits'])}${field('reportDevice','Телефон и версия ОС')}${field('reportVersion','Версия приложения')}${area('reportSteps','Шаги и точная ошибка')}${field('reportExpected','Что должно было произойти')}${field('reportTime','Когда, включая часовой пояс')}${area('reportTried','Что уже пробовал')}<button class="primary" id="copyReport">Скопировать отчёт</button><p class="note">Для Instagram и Edits используй доступную помощь внутри приложения. Адрес поддержки Кадра будет добавлен перед запуском продаж.</p>`;openDialog('reward')}
-document.addEventListener('input',e=>{if(e.target.id==='helpSearch'){helpQuery=e.target.value;helpResults()}if(e.target.dataset.field?.startsWith('flight'))updatePreflight()});
+document.addEventListener('input',e=>{
+  if(current!=='preflight')return;
+  const {field:key}=e.target.dataset, f=state.fields;
+  if(key==='flightHook')resetChangedPreflight(e.target.value,f.flightCaption);
+  if(key==='flightCaption')resetChangedPreflight(f.flightHook,e.target.value);
+},true);
+document.addEventListener('input',e=>{if(e.target.id==='helpSearch'){helpQuery=e.target.value;helpResults()}if(current==='preflight'&&e.target.dataset.field?.startsWith('flight'))updatePreflight()});
 document.addEventListener('change',e=>{if(e.target.id==='helpStage'){helpStage=e.target.value;helpResults()}});
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.helpStage!==undefined){helpStage=b.dataset.helpStage;helpQuery='';helpSavedOnly=false;render('help')}if(b.id==='helpSaved'){helpSavedOnly=!helpSavedOnly;helpCenter()}if(b.id==='clearHelp'){helpQuery='';helpStage='all';helpSavedOnly=false;helpCenter()}if(b.dataset.saveHelp!==undefined){const key='helpSaved_'+b.dataset.saveHelp;state.fields[key]=!state.fields[key];persist();b.textContent=state.fields[key]?'Убрать закладку':'Сохранить решение';b.setAttribute('aria-pressed',String(state.fields[key]));if(helpSavedOnly)helpResults()}if(b.dataset.bookmark!==undefined){const key='bookmark_'+b.dataset.bookmark;state.fields[key]=!state.fields[key];persist();b.textContent=state.fields[key]?'В закладках':'В закладки';b.setAttribute('aria-pressed',String(state.fields[key]))}if(b.id==='copyFlight')copy(`ХУК\n${state.fields.flightHook||''}\n\nОПИСАНИЕ\n${state.fields.flightCaption||''}`);if(b.id==='resetFlight'){preflightItems.forEach((_,i)=>state.fields['flightCheck_'+i]=false);persist();preflight();toast('Отметки сняты. Тексты оставлены для редактирования.')}if(b.id==='supportReport')showReport();if(b.id==='copyReport')copy(reportText());});
 render(KadrState.route(location.hash),'replace');

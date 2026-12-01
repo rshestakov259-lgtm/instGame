@@ -5,10 +5,19 @@ const fs=require('node:fs');
 const S=require('../dist/state.js');
 const code=fs.readFileSync(require('node:path').join(__dirname,'../dist/visual-guide.js'),'utf8')+'\n'+fs.readFileSync(require('node:path').join(__dirname,'../dist/app.js'),'utf8')+'\n'+fs.readFileSync(require('node:path').join(__dirname,'../dist/course.js'),'utf8')+'\n'+fs.readFileSync(require('node:path').join(__dirname,'../dist/workshop.js'),'utf8')+'\n'+fs.readFileSync(require('node:path').join(__dirname,'../dist/help.js'),'utf8');
 function app(initial={},hash='#home'){
- const elements=new Map(),values=new Map([['reels-start-v1',typeof initial==='string'?initial:JSON.stringify(initial)]]);
- const el=k=>{if(!elements.has(k))elements.set(k,{innerHTML:'',textContent:'',dataset:{},style:{},classList:{add(){},remove(){},toggle(){}},querySelector(){return null},focus(){},scrollIntoView(){},showModal(){},insertAdjacentHTML(){},close(){},setAttribute(){},removeAttribute(){},disabled:false,isConnected:true});return elements.get(k)};
- const ctx={KadrState:S,structuredClone,console,Date,JSON,Array,Object,Number,String,Boolean,Set,Math,Promise,Blob,URL,location:{hash},history:{pushState(_a,_b,h){ctx.location.hash=h},replaceState(_a,_b,h){ctx.location.hash=h}},localStorage:{getItem:k=>values.get(k)||null,setItem:(k,v)=>values.set(k,v)},document:{querySelector:el,querySelectorAll:()=>[],body:{classList:{toggle(){}}},addEventListener(){}},window:{addEventListener(){},scrollTo(){}},navigator:{},setTimeout:()=>1,clearTimeout(){}};
- vm.createContext(ctx);vm.runInContext(code,ctx);return {run:s=>vm.runInContext(s,ctx),values,ctx};
+ const elements=new Map(),listeners=new Map(),values=new Map([['reels-start-v1',typeof initial==='string'?initial:JSON.stringify(initial)]]);
+ const el=k=>{if(!elements.has(k))elements.set(k,{innerHTML:'',textContent:'',dataset:{},style:{},classList:{add(){},remove(){},toggle(){}},querySelector(){return null},focus(){},scrollIntoView(){},showModal(){},insertAdjacentHTML(){},close(){},remove(){},setAttribute(){},removeAttribute(){},disabled:false,isConnected:true});return elements.get(k)};
+ const addEventListener=(type,callback,capture=false)=>{
+   const key=type+':'+Boolean(capture);
+   if(!listeners.has(key))listeners.set(key,[]);
+   listeners.get(key).push(callback);
+ };
+ const dispatch=(type,target)=>Promise.all([...(listeners.get(type+':true')||[]),...(listeners.get(type+':false')||[])].map(fn=>fn({target})));
+ const ctx={KadrState:S,structuredClone,console,Date,JSON,Array,Object,Number,String,Boolean,Set,Math,Promise,Blob,URL,location:{hash},history:{pushState(_a,_b,h){ctx.location.hash=h},replaceState(_a,_b,h){ctx.location.hash=h}},localStorage:{getItem:k=>values.get(k)||null,setItem:(k,v)=>values.set(k,v)},document:{querySelector:el,querySelectorAll:()=>[],body:{classList:{toggle(){}}},addEventListener},window:{addEventListener(){},scrollTo(){}},navigator:{},setTimeout:()=>1,clearTimeout(){}};
+ vm.createContext(ctx);vm.runInContext(code,ctx);
+ return {run:s=>vm.runInContext(s,ctx),values,ctx,
+   input:(field,value,type=typeof value==='boolean'?'checkbox':'text')=>dispatch('input',{dataset:{field},value,type,checked:value}),
+   click:attribute=>dispatch('click',{closest:selector=>selector==='button'||selector==='button,[data-image]'?{dataset:{},hasAttribute:key=>key===attribute}:null})};
 }
 test('malformed state shapes cannot break startup',()=>{for(const raw of [null,7,[],{fields:[],done:'bad',activity:[],goal:0},'{']){const a=app(raw);assert.equal(a.run('state.done.length'),0);assert.equal(a.run('state.goal'),1)}});
 test('invalid and duplicate mission IDs never inflate XP',()=>{assert.deepEqual(S.normalize({done:[0,0,3,99,-1,'2',null]}).done,[0,3])});
@@ -22,16 +31,62 @@ test('export retains all previously omitted notes',()=>{const a=app({fields:{ton
 test('corrupt JSON can be replaced by new saved answers',()=>{const a=app('{');a.run(`state.fields.handle='@recovered';persist()`);assert.equal(JSON.parse(a.values.get('reels-start-v1')).fields.handle,'@recovered')});
 test('ISO day keys use local calendar and not locale formatting',()=>{assert.equal(S.dateKey(new Date(2026,0,2,0,30)),'2026-01-02')});
 test('all 42 missions have unique IDs and usable chapter routes',()=>{const a=app();assert.equal(a.run('missions.length'),42);assert.equal(a.run('lessons.length'),36);for(let i=0;i<42;i++){assert.equal(S.route('#mission/'+(i+1)),i);a.run(`render(${i},'none')`);assert.equal(a.run('current'),i);assert.ok(a.ctx.document.querySelector('#app').innerHTML.includes('id="complete"'))}for(let c=1;c<=7;c++)assert.equal(S.route('#chapter/'+c),'chapter/'+c)});
-test('new missions require a saved deliverable and confirmation',()=>{const a=app();a.run(`chapterTwoChecks.forEach(([k])=>state.fields[k]=true)`);for(let i=6;i<42;i++){assert.equal(a.run(`valid(${i})`),false);a.run(`state.fields['answer_${i}']='Практика';state.fields['check_${i}']=true`);assert.equal(a.run(`valid(${i})`),true)}});
+test('new missions require a saved deliverable and confirmation',()=>{const a=app();a.run(`chapterTwoChecks.forEach(([k])=>state.fields[k]=true)`);for(let i=6;i<42;i++){assert.equal(a.run(`valid(${i})`),false);a.run(`state.fields['answer_${i}']='Практика';state.fields['check_${i}']=true`);if(i===34)a.run("Object.assign(state.fields,{cal_1_start:'2026-11-19',cal_1_d1_done:true})");assert.equal(a.run(`valid(${i})`),true)}});
 test('each later mission awards once and is retained across normalization',async()=>{const a=app();for(const i of [6,17,35,41]){a.run(`render(${i},'none');state.fields['answer_${i}']='Готово';state.fields['check_${i}']=true`);await a.run('completeMission()');await a.run('completeMission()')}assert.equal(a.run('state.done.length'),4);assert.equal(a.run('todayCount()'),4);assert.equal(S.normalize(JSON.parse(a.values.get('reels-start-v1'))).done.length,4)});
-test('calendar ramp, mixed variation and repeated month match the method',()=>{const a=app();assert.equal(a.run("calendarPlan(1,'both').main"),3);assert.equal(a.run("calendarPlan(7,'both').trial"),9);assert.equal(a.run("calendarPlan(60,'main').main"),10);assert.equal(a.run("calendarPlan(1,'trial').trial"),3);assert.equal(a.run("calendarPlan(1,'both',true).main"),9);for(let d=9;d<=60;d++)assert.notEqual(a.run(`calendarPlan(${d},'both').trial`),a.run(`calendarPlan(${d-1},'both').trial`))});
+test('calendar ramps to 9 + 9 in mixed mode, with daily trial overrides and stable repeated months',()=>{
+  const a=app();
+  for(const [day,expected] of [[1,3],[2,4],[6,8],[7,9],[8,9],[60,9]]){
+    assert.equal(a.run(`calendarPlan(${day},'both').main`),expected);
+    assert.equal(a.run(`calendarPlan(${day},'both').trial`),expected);
+  }
+  assert.equal(a.run("calendarPlan(60,'main').main"),10);
+  assert.equal(a.run("calendarPlan(60,'main',false,5).trial"),0);
+  assert.equal(a.run("calendarPlan(1,'trial').trial"),3);
+  assert.equal(a.run("calendarPlan(1,'both',true).trial"),9);
+  assert.equal(a.run("calendarPlan(8,'both',false,5).trial"),5);
+  assert.equal(a.run("calendarPlan(9,'trial',false,0).trial"),0);
+  assert.equal(a.run("calendarPlan(9,'both',false,1.5).trial"),9);
+});
 test('reference threshold is 1.8 times followers, with empty and invalid input handled',()=>{const a=app();assert.match(a.run("refResult(10000,18000)"),/Подходит/);assert.match(a.run("refResult(10000,17999)"),/ниже/);assert.match(a.run("refResult('',0)"),/Введи/);assert.match(a.run("refResult(0,1)"),/больше 0/)});
 test('calendar dates survive month/year boundaries; export includes workbook and calendar',()=>{const a=app({fields:{answer_41:'Моя система',cal_1_start:'2026-12-31',cal_1_d1_main:'3'}});assert.equal(a.run("calendarDate('2026-12-31',1)"),'2027-01-01');assert.match(a.run('materialText()'),/Моя система/);assert.match(a.run('materialText()'),/cal_1_d1_main: 3/)});
 test('calendar rejects impossible dates and accepts leap day',()=>{for(const d of ['2026-02-30','2026-13-01','2026-02-29','',null])assert.equal(S.validDate(d),false);assert.equal(S.validDate('2028-02-29'),true)});
 test('restoring a backup prevents stale tabs resurrecting removed progress',()=>{const base=S.normalize({done:[0,1],fields:{old:'value'}});const local=S.normalize({...base,fields:{old:'changed'}});const restored=S.normalize({epoch:'restore-1',done:[5],fields:{new:'saved'}});assert.deepEqual(S.merge(base,local,restored),restored)});
 test('help covers every course chapter and app support, with usable solutions',()=>{const a=app();assert.equal(a.run('helpArticles.length'),43);for(let s=0;s<8;s++)assert.ok(a.run(`helpArticles.some(a=>a.stage===${s})`));assert.equal(a.run('helpArticles.every(a=>a.steps.length>0&&a.prevent&&a.escalate)'),true);a.run(`helpQuery='ЭКСПОРТ'`);assert.ok(a.run('helpMatches().length')>0);a.run(`helpQuery='zzzzzz'`);assert.equal(a.run('helpMatches().length'),0)});
 test('help bookmarks and stage filters intersect correctly',()=>{const a=app();a.run(`helpSavedOnly=true`);assert.equal(a.run('helpMatches().length'),0);a.run(`state.fields['helpSaved_'+helpArticles[0].id]=true`);assert.equal(a.run('helpMatches().length'),1);a.run(`helpStage='7'`);assert.equal(a.run('helpMatches().length'),0)});
-test('preflight counts Unicode and reports checklist completeness',()=>{const a=app();a.run(`state.fields.flightHook='😀';preflightItems.forEach((_,i)=>state.fields['flightCheck_'+i]=true);updatePreflight()`);assert.match(a.ctx.document.querySelector('#flightCount').textContent,/Хук: 1 символов/);assert.match(a.ctx.document.querySelector('#flightStatus').textContent,/7 \/ 7/)});
+test('preflight uses the chapter three Unicode limit and never reports an invalid caption as ready',async()=>{
+  const a=app({fields:{flightHook:'😀',flightCaption:'я'.repeat(1920)}},'#preflight');
+  const el=a.ctx.document.querySelector;
+  a.run(`preflightItems.forEach((_,i)=>state.fields['flightCheck_'+i]=true);updatePreflight()`);
+  assert.match(el('#flightCount').textContent,/Символы в хуке: 1\. Описание: 1920 из 1\s920/);
+  assert.match(el('#flightStatus').textContent,/7 \/ 7/);
+  await a.input('flightCaption','😀'.repeat(1921));
+  assert.match(el('#flightCount').textContent,/Превышение в символах: 1/);
+  assert.equal(el('[data-field="flightCheck_1"]').disabled,true);
+  assert.equal(el('[data-field="flightCheck_6"]').checked,false);
+  assert.match(el('#flightStatus').textContent,/5 \/ 7/);
+  await a.input('flightCaption','  ');
+  assert.match(el('#flightCount').textContent,/Вставь описание/);
+});
+test('preflight pulls the montage texts and invalidates only the affected saved checks',async()=>{
+  const checks=Object.fromEntries(Array.from({length:7},(_,i)=>['flightCheck_'+i,true]));
+  const a=app({fields:{...checks,answer_25:'Хук монтажа',m3Hook:'Ранний хук',m3Caption:'Актуальное описание',flightHook:'Старый хук',flightCaption:'Старое описание'}},'#mission/29');
+  await a.click('data-open-preflight');
+  assert.equal(a.run('current'),'preflight');
+  assert.equal(a.run('state.fields.flightHook'),'Хук монтажа');
+  assert.equal(a.run('state.fields.flightCaption'),'Актуальное описание');
+  assert.equal(a.run("preflightItems.map((_,i)=>+state.fields['flightCheck_'+i]).join('')"),'0010010');
+  await a.input('flightCaption','Правка в проверке');
+  a.run('render(28)');
+  await a.click('data-open-preflight');
+  assert.equal(a.run('state.fields.flightCaption'),'Правка в проверке');
+  a.run("render(15)");
+  await a.input('m3Caption','Новое описание из главы 3');
+  a.run("preflightItems.forEach((_,i)=>state.fields['flightCheck_'+i]=true);render('preflight')");
+  assert.equal(a.run('state.fields.flightCaption'),'Новое описание из главы 3');
+  assert.equal(a.run("preflightItems.map((_,i)=>+state.fields['flightCheck_'+i]).join('')"),'1011110');
+  await a.input('flightHook','Хук после правки');
+  assert.equal(a.run("preflightItems.map((_,i)=>+state.fields['flightCheck_'+i]).join('')"),'0010010');
+});
 test('new helper routes and saved text export remain available',()=>{assert.equal(S.route('#help'),'help');assert.equal(S.route('#preflight'),'preflight');const a=app({fields:{reportSteps:'Экспорт остановился'}});assert.match(a.run('reportText()'),/Экспорт остановился/)});
 
 test('accounts center cannot be skipped and unresolved settings remain visible in final review',()=>{const a=app();a.run(`shots.forEach(([k])=>state.fields['setting_'+k]='Проверено')`);assert.equal(a.run('invalidField(2)[0]'),'accountsCenterReview');a.run(`state.fields.accountsCenterReview='Не могу найти раздел';state.fields.setting_tags='Нужно разобраться'`);assert.equal(a.run('valid(2)'),true);const review=a.run('moduleOneReview()');assert.match(review,/Не могу найти раздел/);assert.match(review,/Метки и упоминания: Нужно разобраться/);assert.match(a.run('baseMaterialText()'),/Центр аккаунтов: Не могу найти раздел/)});
@@ -86,6 +141,213 @@ test('structured deliverables validate, flow into later missions and into the pl
   a.run("state.fields.insight_1_views='0';state.fields.insight_3_hours='24'");
   assert.match(a.run('workshopTools(37)'),/Возраст или режим различаются/);
 });
+test('mission 24 requires three complete pairs and carries the selected card into the Edits mission',async()=>{
+  const a=app({},'#mission/24');
+  const html=a.ctx.document.querySelector('#app').innerHTML;
+  assert.equal((html.match(/<legend>Пара [1-3]<\/legend>/g)||[]).length,3);
+  assert.equal((html.match(/type="radio" name="montagePair"/g)||[]).length,3);
+  assert.doesNotMatch(html,/data-field="answer_23"/);
+  const cards=[
+    {topic:'Читаемость обложки',hook:'Заголовок читается с телефона?',file:'книга.mp4',segment:'00:03–00:09'},
+    {topic:'Контраст <обложки>',hook:'Почему пропал контраст?',file:'контраст.mp4',segment:'00:05–00:10'},
+    {topic:'Цвет бумаги',hook:'Как бумага меняет цвет?',file:'бумага.mp4',segment:'00:01–00:07'}
+  ];
+  assert.equal(a.run('workshopIssue(23)[0]'),'pair_1_topic');
+  for(const [index,card] of cards.entries()){
+    for(const [key,value] of Object.entries(card))await a.input('pair_'+(index+1)+'_'+key,value);
+  }
+  await a.input('pair_3_segment','   ');
+  assert.equal(a.run('workshopIssue(23)[0]'),'pair_3_segment');
+  await a.input('pair_3_segment',cards[2].segment);
+  assert.equal(a.run('workshopIssue(23)[0]'),'montagePair');
+  await a.input('montagePair','2','radio');
+  assert.equal(a.run('invalidField(23)[0]'),'check_23');
+  await a.input('check_23',true);
+  await a.run('completeMission()');
+  const restored=app(a.values.get('reels-start-v1'),'#mission/24');
+  assert.match(restored.ctx.document.querySelector('#app').innerHTML,/name="montagePair" data-field="montagePair" value="2" checked/);
+  assert.equal(restored.run('state.done.includes(23)'),true);
+  restored.run('render(24)');
+  const montage=restored.ctx.document.querySelector('#app').innerHTML;
+  for(const value of ['Контраст &lt;обложки&gt;',cards[1].hook,cards[1].file,cards[1].segment])assert.ok(montage.includes(value));
+  assert.doesNotMatch(montage,/книга\.mp4|бумага\.mp4/);
+  assert.match(restored.run('materialText()'),/Пара 2 \(для монтажа\)\nТема: Контраст <обложки>/);
+});
+test('the montage hook follows the selected pair and keeps each edit with its original pair',async()=>{
+  const fields={montagePair:'1',answer_25:'Прежний хук',m3Hook:'Хук из главы 3',check_25:true};
+  for(const n of [1,2]){
+    Object.assign(fields,{['pair_'+n+'_topic']:'Обложки',['pair_'+n+'_hook']:'Хук пары '+n,
+      ['pair_'+n+'_file']:'Книга_'+n+'.mp4',['pair_'+n+'_segment']:'00:03–00:09'});
+  }
+  const a=app({fields},'#mission/26');
+  const el=a.ctx.document.querySelector;
+  assert.match(el('#app').innerHTML,/id="positionHook">Хук пары 1</);
+  assert.match(el('#app').innerHTML,/Прежний хук/);
+  await a.input('pair_1_montageHook','Уточнённый хук первой пары');
+  assert.equal(el('#positionHook').textContent,'Уточнённый хук первой пары');
+  assert.match(a.run('evidence(25)'),/Уточнённый хук первой пары/);
+  a.run('render(23)');
+  await a.input('montagePair','2','radio');
+  a.run('render(25)');
+  assert.match(el('#app').innerHTML,/id="positionHook">Хук пары 2</);
+  a.run('render(28)');
+  await a.click('data-open-preflight');
+  assert.equal(a.run('state.fields.flightHook'),'Хук пары 2');
+  a.run('render(23)');
+  await a.input('montagePair','1','radio');
+  a.run('render(25)');
+  assert.match(el('#app').innerHTML,/id="positionHook">Уточнённый хук первой пары</);
+  assert.equal(a.run('state.fields.answer_25'),'Прежний хук');
+});
+test('mission 40 requires all five experiment fields and exports the result for the next series',async()=>{
+  const a=app({},'#mission/40');
+  const html=a.ctx.document.querySelector('#app').innerHTML;
+  const results={
+    experimentHypothesis:'Вопрос повысит долю сохранений',
+    experimentChange:'В трёх обычных роликах поменяю только хук',
+    experimentMetric:'Сохранения на тысячу охваченных',
+    experimentTiming:'Замер через 72 часа',
+    experimentDecision:'Повторю серию, если медиана вырастет'
+  };
+  assert.match(html,/Решение в учебном примере\. Было 7 сохранений на тысячу охваченных аккаунтов, стало 12/);
+  assert.doesNotMatch(html,/data-field="answer_39"/);
+  for(const [key,value] of Object.entries(results)){
+    assert.ok(html.includes('data-field="'+key+'"'));
+    await a.input(key,'   ');
+    assert.equal(a.run('workshopIssue(39)[0]'),key);
+    await a.input(key,value);
+  }
+  assert.equal(a.run('invalidField(39)[0]'),'check_39');
+  await a.input('check_39',true);
+  await a.run('completeMission()');
+  const restored=app(a.values.get('reels-start-v1'),'#mission/40');
+  assert.equal(restored.run('state.done.includes(39)'),true);
+  assert.match(restored.run('workshopTools(40)'),/Решение: Повторю серию/);
+  for(const value of Object.values(results))assert.ok(restored.run('materialText()').includes(value));
+});
+test('legacy pair and experiment answers remain editable, valid and visible in saved progress',async()=>{
+  const fields={answer_23:'Мои старые пары <клип>',answer_25:'Старый хук',answer_39:'Старый план эксперимента',
+    check_23:true,check_25:true,check_39:true};
+  const a=app({done:[23,25,39],fields},'#mission/24');
+  for(const i of [23,25,39]){
+    assert.equal(a.run(`valid(${i})`),true);
+    assert.equal(a.run(`evidence(${i})`),fields['answer_'+i]);
+    assert.match(a.run(`workshopPractice(${i})`),new RegExp('data-field="answer_'+i+'"'));
+  }
+  assert.match(a.run('workshopTools(24)'),/Мои старые пары &lt;клип&gt;/);
+  assert.match(a.run('shotPreview()'),/Старый хук/);
+  await a.run('completeMission()');
+  assert.equal(a.run('state.done.length'),3);
+  await a.input('pair_1_topic','Новая карточка');
+  assert.equal(a.run('workshopIssue(23)[0]'),'pair_1_hook');
+  assert.match(a.run('materialText()'),/Мои старые пары <клип>/);
+  assert.match(a.run('materialText()'),/Старый план эксперимента/);
+});
+test('mission 29 accepts a verified draft and preserves both publication paths',async()=>{
+  const a=app({fields:{check_28:true}},'#mission/29');
+  const el=a.ctx.document.querySelector;
+  await a.input('releaseRoute','draft');
+  assert.equal(el('#releasePublished').hidden,true);
+  assert.equal(el('#releaseDraft').hidden,false);
+  assert.equal(a.run('workshopIssue(28)[0]'),'draftLocation');
+  await a.input('draftLocation','Книга_01.mp4');
+  assert.equal(a.run('workshopIssue(28)[0]'),'draftVerified');
+  await a.input('draftVerified',true);
+  assert.equal(a.run('valid(28)'),true);
+  assert.match(a.run('materialText()'),/Проверено: Книга_01\.mp4/);
+  await a.input('releaseRoute','published');
+  assert.equal(el('#releaseDraft').hidden,true);
+  assert.equal(a.run('workshopIssue(28)[0]'),'publishedUrl');
+  for(const [key,value] of Object.entries({publishedUrl:'https://www.instagram.com/reel/Book01/',publishedDate:'2026-11-19',publishedTime:'18:30',publishedMode:'Обычный'})){
+    await a.input(key,value);
+  }
+  assert.equal(a.run('valid(28)'),true);
+  assert.match(a.run('evidence(28)'),/Book01/);
+  await a.input('releaseRoute','draft');
+  assert.equal(a.run('valid(28)'),true);
+  assert.doesNotMatch(a.run('workshopPractice(36)'),/data-use-release/);
+});
+test('mission 37 provides feedback and credit on sample data without replacing personal entries',async()=>{
+  const a=app({fields:{check_36:true,insight_1_topic:'Моя тема'}},'#mission/37');
+  const el=a.ctx.document.querySelector;
+  await a.input('insightRoute','sample');
+  assert.equal(el('#insightSample').hidden,false);
+  assert.equal(el('#insightOwn').hidden,true);
+  assert.match(el('#app').innerHTML,/1,20%/);
+  assert.equal(a.run('workshopIssue(36)[0]'),'insightSampleConditions');
+  await a.input('insightSampleConditions','У них одинаковый охват');
+  assert.match(el('#insightSampleConditionsFeedback').textContent,/режим и часы/);
+  assert.equal(a.run('valid(36)'),false);
+  for(const [key,answer] of [
+    ['insightSampleConditions','Совпадают возраст при замере и режим показа'],
+    ['insightSampleViews','Один акцент на обложке'],
+    ['insightSampleSaves','Как подобрать размер шрифта']
+  ]){
+    await a.input(key,answer);
+    assert.equal(el('#'+key+'Feedback').textContent,'Верно.');
+  }
+  assert.equal(a.run('valid(36)'),true);
+  await a.run('completeMission()');
+  assert.equal(a.run('state.done.includes(36)'),true);
+  const restored=app(a.values.get('reels-start-v1'),'#mission/37');
+  assert.match(restored.run('evidence(36)'),/Учебный разбор/);
+  assert.equal(restored.run('state.fields.insight_1_topic'),'Моя тема');
+  assert.equal(restored.run('state.fields.insight_1_link'),undefined);
+  await restored.input('insightRoute','own');
+  assert.equal(restored.run('valid(36)'),false);
+});
+test('mission 37 flags duplicate Reel links and mismatched conditions as the learner types',async()=>{
+  const a=app({fields:{check_36:true,answer_36:'Старый замер'}},'#mission/37');
+  const status=a.ctx.document.querySelector('#metricInputStatus');
+  a.run(`sampleStats.forEach((r,i)=>Object.entries({...r,link:'https://www.instagram.com/reel/Reel_'+i+'/'}).forEach(([k,v])=>state.fields[metricKey(i+1,k)]=v))`);
+  await a.input('insight_2_link','https://m.instagram.com/p/Reel_0?igsh=abc');
+  assert.match(status.textContent,/В строках 1 и 2 один и тот же ролик/);
+  assert.equal(a.run('workshopIssue(36)[0]'),'insight_2_link');
+  await a.input('insight_2_link','https://www.instagram.com/reel/Reel_1/');
+  await a.input('insight_2_hours','24');
+  assert.match(status.textContent,/Возраст или режим различаются/);
+  assert.equal(a.run('valid(36)'),true);
+  await a.input('insight_2_mode','Пробный');
+  await a.input('insight_2_hours','72');
+  assert.match(status.textContent,/Возраст или режим различаются/);
+  await a.input('insight_2_mode','Обычный');
+  assert.equal(status.textContent,'');
+});
+test('day one in mission 35 belongs to the selected cycle and opens that day in the calendar',async()=>{
+  const a=app({fields:{
+    check_34:true,answer_34:'Старая отметка',cal_selected:'2',
+    cal_1_start:'2026-11-15',cal_1_d1_done:true,cal_1_d1_main:'0',cal_1_d1_trial:'0',
+    cal_2_start:'2026-11-25',cal_2_day:6
+  }},'#mission/35');
+  assert.match(a.run('workshopIssue(34)[1]'),/выбранного цикла/);
+  assert.doesNotMatch(a.run('evidence(34)'),/2026-11-15/);
+  await a.click('data-open-calendar-day-one');
+  assert.equal(a.run('current'),'calendar');
+  assert.equal(a.run('state.fields.cal_2_day'),1);
+  a.run('state.fields.cal_2_d1_done=true');
+  assert.equal(a.run('valid(34)'),true);
+  assert.match(a.run('evidence(34)'),/2026-11-25/);
+  assert.match(a.run('workshopExample(33)'),/1 400[\s\S]*104 200/);
+});
+test('editing the trial plan saves a per-day override without changing actual counts',async()=>{
+  const a=app({fields:{cal_1_start:'2026-11-25',cal_1_mode:'both',cal_1_day:8,cal_1_d8_trial:'2'}},'#calendar');
+  const el=a.ctx.document.querySelector;
+  el('#calendarTrialTarget').dataset.default='9';
+  await a.input('cal_1_d8_trial_plan','5');
+  assert.equal(el('#calendarTrialTarget').textContent,5);
+  assert.equal(a.run('state.fields.cal_1_d8_trial'),'2');
+  const restored=app(a.values.get('reels-start-v1'),'#calendar');
+  assert.match(restored.ctx.document.querySelector('#calendarBody').innerHTML,/data-default="9">5<\/b>/);
+  restored.ctx.document.querySelector('#calendarTrialTarget').dataset.default='9';
+  await restored.input('cal_1_d8_trial_plan','-1');
+  assert.match(restored.ctx.document.querySelector('#calendarTrialPlanStatus').textContent,/целое число/);
+  await restored.input('cal_1_d8_trial_plan','0');
+  assert.equal(restored.ctx.document.querySelector('#calendarTrialTarget').textContent,0);
+  await restored.input('cal_1_d8_trial_plan','');
+  assert.equal(restored.ctx.document.querySelector('#calendarTrialTarget').textContent,'9');
+  restored.run('state.fields.cal_1_day=9;calendar()');
+  assert.match(restored.ctx.document.querySelector('#calendarBody').innerHTML,/data-default="9">9<\/b>/);
+});
 test('legacy cycle IDs and independent new cycles remain selectable; student notes render as text',()=>{
   const a=app({fields:{cal_1_start:'2026-10-20',cal_0000000100_foo:'ignored',cal_00000000aa_foo:'ignored',
     'cal_00000000ab-aabbccddeeff00112233445566778899_start':'2026-11-19',answer_28:'<название>'}});
@@ -97,7 +359,15 @@ test('complete all 42 missions, reload and repeat the final mission without extr
   const a=app();
   a.run(`state.fields={handle:'@author',accountKind:'Личный аккаунт',access:true,status:'Есть предупреждение',accountsCenterReview:'Один Instagram, проверено',archive:'Оставляю как есть',name:'Автор',format:'С лицом',topics:'Книги',bio:'Книжный блог',avatar:true,profileUpdated:true,startDate:'2026-11-19',followers:'0',trial:'Нет',finalCheck:true};
     shots.forEach(([k])=>state.fields['setting_'+k]='Проверено');chapterTwoChecks.forEach(([k])=>state.fields[k]=true);
-    for(let i=6;i<42;i++){state.fields['answer_'+i]='Мой сохранённый результат';state.fields['check_'+i]=true;}`);
+    for(let i=6;i<42;i++){
+      if(![23,25,39].includes(i))state.fields['answer_'+i]='Мой сохранённый результат';
+      state.fields['check_'+i]=true;
+    }
+    state.fields.montagePair='1';
+    montagePairNumbers.forEach(n=>montagePairFields.forEach(([key,,hint])=>state.fields[montagePairKey(n,key)]=hint));
+    experimentFields.forEach(([key])=>state.fields[key]='Мой результат эксперимента');
+    Object.assign(state.fields,{releaseRoute:'draft',draftLocation:'Книга_01.mp4',draftVerified:true,cal_1_start:'2026-11-19',cal_1_d1_done:true,insightRoute:'sample'});
+    sampleQuestions.forEach(q=>state.fields[q.key]=q.options[q.correct]);`);
   for(let i=0;i<42;i++){a.run(`render(${i},'none')`);await a.run('completeMission()');}
   const saved=JSON.parse(a.values.get('reels-start-v1')), b=app(saved,'#mission/42');
   await b.run('completeMission()');

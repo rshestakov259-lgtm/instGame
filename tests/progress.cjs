@@ -9,7 +9,7 @@ const cloud = fs.readFileSync(path.join(__dirname,'../dist/cloud.js'),'utf8');
 async function server(t) {
   const [{default:worker},{openLocalDB}]=await Promise.all([import('../server/progress.mjs'),import('../scripts/local-db.mjs')]);
   const db=openLocalDB(); t.after(()=>db.close());
-  return (id,body,extra={}) => worker.fetch(new Request('https://course.example/api/progress',{
+  return (id,body,extra={},query='') => worker.fetch(new Request('https://course.example/api/progress'+query,{
     method:body===undefined?'GET':'PUT',
     headers:{...(id?{'oai-authenticated-user-id':id}:{}),'content-type':'application/json',...extra},
     body:body===undefined?undefined:JSON.stringify(body)
@@ -19,6 +19,10 @@ test('the hosted API keeps the two accounts separate and requires verified ident
   const send=await server(t), state=S.normalize({fields:{answer_41:'Моя памятка'},done:[41]});
   assert.equal((await send(null)).status,401);
   assert.equal((await send(null,{account:'A',revision:0,state})).status,401);
+  const guest = await send(null,undefined,{},'?allowGuest=1');
+  assert.equal(guest.status,200);
+  assert.deepEqual(await guest.json(),{account:null});
+  assert.equal((await send(null,{account:'A',revision:0,state},{},'?allowGuest=1')).status,401);
   const before=await (await send('A')).json();
   assert.equal(before.state,null);
   assert.equal((await send('A',{account:'A',revision:0,state})).status,200);

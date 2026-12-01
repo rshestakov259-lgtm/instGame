@@ -4,6 +4,10 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "dev": "node scripts/preview.mjs",
-    "test": "node --test tests/*.cjs"
+    "test": "node --test tests/*.cjs",
+    "qa:browser": "node scripts/qa-browser.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.65.1"
   }
 }

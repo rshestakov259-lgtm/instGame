@@ -26,17 +26,16 @@ const workshop = [
     label:'Три отрезка одного файла и тема каждого', hint:'00:00–00:06 — …\n00:03–00:09 — …\n00:06–00:12 — …'
   },
   {
-    steps:['Беру три идеи и нахожу для каждой конкретный видеофайл.', 'Записываю хук и границы фрагмента. Читаю хук вслух и смотрю выбранные секунды.', 'Выбираю одну пару для первого монтажа. Две другие остаются в видеобанке.'],
-    example:'Первая пара: «Почему обложку трудно прочитать с телефона?» + «обложка_штамп» с 3-й по 9-ю секунду. В описании разбираю размер заголовка и контраст.',
-    label:'Три пары для монтажа', hint:'Тема | хук | файл | отрезок. Пометь звёздочкой пару для первого монтажа.'
+    steps:['Беру три идеи и нахожу для каждой конкретный видеофайл.', 'Записываю хук и границы фрагмента. Читаю хук вслух и смотрю выбранные секунды.', 'Отмечаю одну пару для первого монтажа. Она появится в следующей миссии, а две другие останутся в видеобанке.'],
+    example:'Тема — читаемость обложки. Хук — «Почему обложку трудно прочитать с телефона?» Файл — обложка_штамп.mp4. Отрезок — 00:03–00:09. В эти шесть секунд видны оттиск и движение валика.'
   },
   {
-    steps:['Создаю проект в Edits и добавляю выбранный исходный файл.', 'На временной шкале оставляю 5–6 секунд одного законченного действия. Смотрю, как начинается и чем заканчивается движение.', 'Сохраняю название проекта и границы клипа. Для тренировки можно скачать тот же исходник, что в разборе.'],
+    steps:['Сверяюсь с парой из видеобанка, создаю проект в Edits и добавляю выбранный файл.', 'На временной шкале оставляю 5–6 секунд одного законченного действия. Смотрю, как начинается и чем заканчивается движение.', 'Сохраняю название проекта и длительность клипа. Если при монтаже выбрал другой отрезок, записываю новые границы.'],
     example:'В проекте «Книга_01» беру из 12-секундной анимации участок 00:03–00:09. Штамп и валик остаются в кадре, перед началом движения нет лишней паузы.',
-    label:'Мой проект, исходник и границы клипа', hint:'Книга_01 | обложка_штамп | 00:03–00:09 | 6 секунд.'
+    label:'Мой проект и длительность клипа', hint:'Книга_01, 6 секунд. Если изменил отрезок, запиши новые границы.'
   },
   {
-    steps:['Переношу выбранный хук из третьей главы или ввожу свой. Разбиваю длинную фразу по смыслу.', 'В Edits растягиваю слой текста от первого до последнего кадра. Проверяю контраст над самым светлым и самым тёмным местом.', 'Открываю предпросмотр на телефоне. Читаю фразу, не приближая экран, и сверяю края с кнопками и подписью.'],
+    steps:['Беру хук из выбранной пары или из третьей главы. Если нужно, уточняю формулировку и разбиваю длинную фразу по смыслу.', 'В Edits растягиваю слой текста от первого до последнего кадра. Проверяю контраст над самым светлым и самым тёмным местом.', 'Открываю предпросмотр на телефоне. Читаю фразу, не приближая экран, и сверяю края с кнопками и подписью.'],
     example:'В учебном монтаже вопрос занимает две-три короткие строки на свободном участке листа. Штамп и рисунок остаются видны. Сравни исходник и готовый экспорт.',
     label:'Хук, который появится в моём ролике', hint:'Почему обложку трудно прочитать с телефона?'
   },
@@ -51,9 +50,9 @@ const workshop = [
     label:'Проверка файла после экспорта', hint:'Что исправил и какую версию проверил.'
   },
   {
-    steps:['Открываю создание Reel, выбираю проверенный экспорт и вставляю полное описание.', 'Выбираю обложку и доступный режим показа. Ещё раз сверяю вид текста и звук.', 'После выхода открываю саму публикацию и разворачиваю описание до последней строки. Сохраняю ссылку, время и режим.'],
-    example:'Для заметки оставляю постоянную ссылку из меню самой публикации. Рядом пишу «пятница, 18:30, обычный». Эти сведения пригодятся при сравнении статистики.',
-    label:'Ссылка на публикацию, время и режим', hint:'Ссылка на твой Reel | дата и время | обычный или пробный.'
+    steps:['Открываю создание Reel, выбираю проверенный экспорт и вставляю полное описание.', 'Выбираю обложку и доступный режим показа. Ещё раз сверяю вид текста и звук.', 'Если ролик вышел, проверяю описание до последней строки и сохраняю ссылку. Если пока не публикую, сверяю файл или черновик и записываю, где его найду.'],
+    example:'После публикации записываю ссылку и «пятница, 18:30, обычный». Если оставил ролик на потом, пишу «Книга_01, черновик в Instagram» и проверяю, что он открывается.',
+    label:'Мой опубликованный ролик или проверенный черновик', hint:'Ссылка на Reel или название файла либо черновика.'
   },
   {
     steps:['При сбое фиксирую, на каком этапе он появился: в проекте, в экспорте или уже в Instagram.', 'Сначала проверяю опубликованную версию в профиле. Это помогает случайно не выпустить дубликат.', 'Выбираю подходящий сценарий ниже и записываю, что проверю после исправления.'],
@@ -77,7 +76,10 @@ const workshop = [
   },
   {
     steps:['При наличии пробного режима записываю время первого показа и время следующей проверки.', 'Смотрю доступные показатели и сравниваю две отметки одного ролика. Сохраняю значения с их возрастом.', 'Принимаю одно решение: оставить пробным, показать всем или вернуться позже. Если режима нет, разбираю учебный случай.'],
-    example:'Учебный случай: через 24 часа 1 400 просмотров, через 48 — 2 100. Вторая отметка выше на 700. Я записываю изменение и планирую ещё одну проверку в 72 часа.',
+    example:[
+      'Ролик ещё растёт. Через 24 часа было 1 400 просмотров, через 48 — 2 100. За сутки прибавилось 700. Оставляю ролик пробным и проверю снова через 72 часа.',
+      'Рост почти остановился. Через 24 часа было 104 000 просмотров, через 48 — 104 200. За сутки прибавилось всего 200, а тема подходит моим подписчикам. Показываю ролик всем. В календарь как новый ролик его не записываю.'
+    ],
     label:'Моё решение по пробному ролику или учебному случаю', hint:'Результат в 24 и 48 часов | решение | следующее время проверки.'
   },
   {
@@ -91,7 +93,7 @@ const workshop = [
     label:'Три дня после перерыва', hint:'День 1 | День 2 | День 3. Что подготовлю заранее?'
   },
   {
-    steps:['Выбираю три ролика одного режима и один возраст для замера, например через 72 часа после публикации.', 'Для каждого записываю тему, ссылку, режим, возраст и просмотры. Добавляю охват и сохранения, если они видны.', 'Оставляю неизвестные показатели пустыми. Ноль ставлю, только если в статистике действительно указан ноль.'],
+    steps:['Выбираю три ролика одного режима и один возраст для замера, например через 72 часа после публикации. Если своих роликов пока мало, беру учебные данные.', 'Для своих роликов записываю тему, ссылку, режим, возраст и просмотры. Добавляю охват и сохранения, если они видны.', 'Оставляю неизвестные показатели пустыми. На учебных данных сверяю условия замера, затем сравниваю просмотры и долю сохранений.'],
     example:'В учебном примере один ролик получил 6 000 просмотров и 48 сохранений при охвате 4 000 аккаунтов. Доля сохранений от охвата равна 48 ÷ 4 000 × 100 = 1,20%.',
     label:'Три замера статистики', hint:'Три ролика в одном возрасте и режиме показа.'
   },
@@ -106,9 +108,14 @@ const workshop = [
     label:'Одно наблюдение и ближайшая проверка', hint:'Что вижу | что проверил | одно изменение | когда сверю.'
   },
   {
-    steps:['Превращаю наблюдение в вопрос, на который можно ответить числами.', 'Готовлю три самостоятельных публикации по близкой теме. Для серии меняю один основной элемент и записываю, что сохраню одинаковым.', 'До выхода выбираю метрику, окно измерения и дату разбора. После замера записываю решение о следующей серии.'],
-    example:'Проверю, даст ли конкретный вопрос больше сохранений на тысячу охваченных аккаунтов. Выпущу три новых разбора обложек, сохраню формат и сравню их через 72 часа с предыдущей серией.',
-    label:'Карточка моего эксперимента', hint:'Гипотеза | одно изменение | три публикации | метрика | окно измерения | дата решения.'
+    steps:['Записываю, какого изменения в цифрах жду.', 'Готовлю три самостоятельных ролика по близкой теме. Для серии меняю один элемент и записываю, что оставлю прежним.', 'До выхода выбираю метрику и срок замера. Записываю, при каком результате продолжу эксперимент, а после замеров уточняю решение.'],
+    example:[
+      'Гипотеза. Если начать ролик с конкретного вопроса про обложку, зрители будут чаще его сохранять.',
+      'Одно изменение. В трёх новых разборах обложек заменю общее вступление вопросом вроде «Почему заголовок теряется на маленьком экране?». Сохраню обычный режим показа и формат: шесть секунд видео, одна правка в описании.',
+      'Метрика. Для каждого ролика делю сохранения на охват и умножаю на 1 000. Сравниваю медианы двух серий. Для каждой серии это число посередине, если расположить три результата по порядку.',
+      'Срок. Смотрю статистику каждого ролика через 72 часа после выхода. Сравниваю серии после третьего замера.',
+      'Решение в учебном примере. Было 7 сохранений на тысячу охваченных аккаунтов, стало 12. Оставлю хук-вопрос ещё на одну серию и посмотрю, повторится ли результат.'
+    ]
   },
   {
     steps:['Открываю выводы о темах и предстоящий эксперимент.', 'Распределяю на неделю проверенные темы, новые идеи и свои специальные публикации. На каждый день назначаю посильный объём.', 'Назначаю дату разбора. Когда нужен следующий цикл, открываю календарь и выбираю повторение второго месяца.'],
@@ -124,12 +131,38 @@ const workshop = [
 
 const exportChecks = ['Файл длится 5–6 секунд', 'Хук виден с первого до последнего кадра', 'Телефон показывает текст целиком',
   'Звук прослушан или тишина выбрана осознанно', 'В начале и конце только нужные кадры'];
+const montagePairNumbers = [1,2,3];
+const montagePairFields = [
+  ['topic','Тема','Читаемость обложки','укажи тему.'],
+  ['hook','Хук','Почему обложку трудно прочитать с телефона?','запиши хук.'],
+  ['file','Файл','обложка_штамп.mp4','укажи имя исходного файла.'],
+  ['segment','Отрезок','00:03–00:09','укажи начало и конец отрезка.']
+];
+const experimentFields = [
+  ['experimentHypothesis','Гипотеза','Чего ждёшь и почему?','Запиши гипотезу, которую сможешь проверить по цифрам.'],
+  ['experimentChange','Одно изменение','Что изменишь в трёх роликах и что оставишь прежним?','Запиши, что именно изменишь в серии.'],
+  ['experimentMetric','Метрика','Например, сохранения на 1 000 охваченных аккаунтов','Укажи, какой показатель будешь сравнивать.'],
+  ['experimentTiming','Срок','Например, через 72 часа после выхода каждого ролика','Укажи, когда снимешь показатели и сравнишь результаты.'],
+  ['experimentDecision','Решение','Если замеров ещё нет, запиши, при каком результате продолжишь.','Запиши своё решение или условие, по которому примешь его после замеров.']
+];
+const montagePairKey = (n,key) => 'pair_'+n+'_'+key;
 const rhythmModes = {main:'Только обычные',trial:'Только пробные',both:'Обычные и пробные'};
 const metricFields = {topic:'Тема',link:'Ссылка на Reel',mode:'Режим',hours:'Возраст при замере, ч',views:'Просмотры',reach:'Охваченные аккаунты',saves:'Сохранения'};
 const sampleStats = [
   {topic:'Один акцент на обложке',mode:'Обычный',hours:72,views:12000,reach:9000,saves:45},
   {topic:'Как подобрать размер шрифта',mode:'Обычный',hours:72,views:6000,reach:4000,saves:48},
   {topic:'Что меняет цвет бумаги',mode:'Обычный',hours:72,views:9000,reach:6000,saves:18}
+];
+const sampleQuestions = [
+  {key:'insightSampleConditions',label:'Почему эти замеры можно сравнить?',
+    options:['У них одинаковый охват','Совпадают возраст при замере и режим показа'],correct:1,
+    hint:'Посмотри на режим и часы замера в каждой строке.'},
+  {key:'insightSampleViews',label:'Какой ролик набрал больше всего просмотров?',
+    options:sampleStats.map(row=>row.topic),correct:0,
+    hint:'Сравни три значения в столбце «Просмотры».'},
+  {key:'insightSampleSaves',label:'Какую тему взять для серии, если цель — больше сохранений на тот же охват?',
+    options:sampleStats.map(row=>row.topic),correct:1,
+    hint:'Сравни доли. У второго ролика 48 ÷ 4 000 × 100 = 1,20%.'}
 ];
 const metricKey = (n, key) => 'insight_' + n + '_' + key;
 const metricRows = f => [1,2,3].map(n => Object.fromEntries(Object.keys(metricFields).map(k => [k,f[metricKey(n,k)] ?? ''])));
@@ -142,11 +175,36 @@ function workshopRoute(i) {
   return block('Как я это делаю','<ol class="work-steps">' + workshop[i-18].steps.map(s => '<li>' + esc(s) + '</li>').join('') + '</ol>');
 }
 function workshopExample(i) {
-  return '<details class="work-example"><summary>Разобрать на примере</summary><p>' + esc(workshop[i-18].example) + '</p></details>';
+  const examples=[].concat(workshop[i-18].example);
+  return '<details class="work-example"><summary>Разобрать на примере</summary>'+
+    examples.map(example=>'<p>'+esc(example)+'</p>').join('')+'</details>';
 }
 function bankForm() {
   return '<div class="work-rows">' + [1,2,3,4,5].map(n => '<fieldset><legend>Исходник ' + n + '</legend><div class="work-grid">' +
     field('bankFile'+n,'Имя видео','обложка_штамп_01') + field('bankTopic'+n,'Для какой темы','Один акцент на обложке') + '</div></fieldset>').join('') + '</div>';
+}
+function montagePairsForm(){
+  return '<div class="work-rows">'+montagePairNumbers.map(n=>{
+    const [topic,hook,file,segment]=montagePairFields.map(([key,label,hint])=>
+      (key==='hook'?area:field)(montagePairKey(n,key),label,hint));
+    const checked=Number(state.fields.montagePair)===n?'checked':'';
+    return `<fieldset><legend>Пара ${n}</legend>${topic}${hook}<div class="work-grid">${file}${segment}</div>
+      <label class="check"><input type="radio" name="montagePair" data-field="montagePair" value="${n}" ${checked}>Возьму эту пару для монтажа</label></fieldset>`;
+  }).join('')+'</div>';
+}
+function selectedMontagePair(f=state.fields){
+  const n=Number(f.montagePair);
+  return montagePairNumbers.includes(n)&&montagePairFields.every(([key])=>hasValue(f[montagePairKey(n,key)]))?n:null;
+}
+function montageHook(f=state.fields){
+  const n=selectedMontagePair(f);
+  if(!n)return f.answer_25;
+  const edited=f[montagePairKey(n,'montageHook')];
+  return hasValue(edited)?edited:f[montagePairKey(n,'hook')];
+}
+function montagePairText(n,f=state.fields){
+  return montagePairFields.filter(([key])=>hasValue(f[montagePairKey(n,key)]))
+    .map(([key,label])=>label+': '+f[montagePairKey(n,key)]).join('\n');
 }
 function metricsForm() {
   return '<div class="work-rows">' + [1,2,3].map(n => {
@@ -157,42 +215,102 @@ function metricsForm() {
       field(key('reach'),metricFields.reach + ' (если видно)','','number') + field(key('saves'),metricFields.saves + ' (если видно)','','number') + '</div></fieldset>';
   }).join('') + '</div>';
 }
+function practiceRoute(key,label,options){
+  return `<label class="field">${label}<select data-field="${key}">${Object.entries(options).map(([value,title])=>
+    `<option value="${value}" ${state.fields[key]===value?'selected':''}>${title}</option>`).join('')}</select></label>`;
+}
+function sampleMetricFeedback(question){
+  const answer=state.fields[question.key];
+  if(!answer)return '';
+  return answer===question.options[question.correct]?'Верно.':question.hint;
+}
+function sampleMetricsPractice(){
+  return '<p class="note">Это учебные числа. Твои замеры сохраняются отдельно.</p>'+statsTable(sampleStats)+sampleQuestions.map(question=>
+    select(question.key,question.label,question.options)+
+    `<p class="note" id="${question.key}Feedback" role="status">${sampleMetricFeedback(question)}</p>`).join('');
+}
 function workshopPractice(i) {
   const w = workshop[i-18], legacy = state.fields['answer_'+i];
+  const pair=i===25?selectedMontagePair():null;
   let html;
   if (i===18) html=bankForm();
+  else if (i===23) html=montagePairsForm();
+  else if (pair) html='<p class="note">В предпросмотре уже есть хук из выбранной пары. Если нужно, уточни его здесь.</p>'+
+    area(montagePairKey(pair,'montageHook'),'Моя правка хука (необязательно)','Запиши новый вариант хука.');
   else if (i===27) html=exportChecks.map((s,n)=>check('exportCheck'+n,s)).join('');
-  else if (i===28) html=field('publishedUrl','Ссылка на мой Reel','https://www.instagram.com/reel/…','url')+
-    '<div class="work-grid">'+field('publishedDate','Дата публикации','','date')+field('publishedTime','Местное время','','time')+'</div>'+
-    select('publishedMode','Как опубликован ролик',['Обычный','Пробный'])+area('publishedPlace','Где ролик виден после выхода (необязательно)','Например, в разделе Reels и основной сетке.');
-  else if (i===36) html=(isReelUrl(state.fields.publishedUrl)?'<button class="secondary" data-use-release>Взять ссылку и режим из главы 5</button>':'')+metricsForm();
-  else if (i===34) html='<button class="secondary" data-view="calendar">Заполнить день в календаре</button>';
+  else if (i===28) {
+    const draft=state.fields.releaseRoute==='draft';
+    html=practiceRoute('releaseRoute','На каком этапе твой ролик?',{published:'Ролик опубликован',draft:'Готов файл или черновик'})+
+      `<div id="releasePublished" ${draft?'hidden':''}>`+field('publishedUrl','Ссылка на мой Reel','https://www.instagram.com/reel/…','url')+
+      '<div class="work-grid">'+field('publishedDate','Дата публикации','','date')+field('publishedTime','Местное время','','time')+'</div>'+
+      select('publishedMode','Как опубликован ролик',['Обычный','Пробный'])+
+      area('publishedPlace','Где ролик виден после выхода (необязательно)','Например, в разделе Reels и основной сетке.')+'</div>'+
+      `<div id="releaseDraft" ${draft?'':'hidden'}>`+field('draftLocation','Название файла или черновика','Книга_01 — черновик в Instagram')+
+      check('draftVerified','Я открыл файл или черновик, проверил хук и звук и сверил полное описание')+'</div>';
+  } else if (i===36) {
+    const sample=state.fields.insightRoute==='sample';
+    html=practiceRoute('insightRoute','Какие ролики разбираешь?',{own:'Свои ролики',sample:'Учебные примеры'})+
+      `<div id="insightOwn" ${sample?'hidden':''}>`+
+      (isReelUrl(state.fields.publishedUrl)&&state.fields.releaseRoute!=='draft'?'<button class="secondary" data-use-release>Взять ссылку и режим из главы 5</button>':'')+
+      '<p id="metricInputStatus" class="note" role="status">'+metricInputMessage()+'</p>'+metricsForm()+
+      `</div><div id="insightSample" ${sample?'':'hidden'}>`+sampleMetricsPractice()+'</div>';
+  } else if (i===34) html='<button class="secondary" data-open-calendar-day-one>Заполнить первый день в календаре</button>';
+  else if (i===39) html=experimentFields.map(([key,label,hint])=>area(key,label,hint)).join('');
   else html=area('answer_'+i,w.label,w.hint);
   if ([18,27,28,34,36].includes(i) && hasValue(legacy)) html += area('answer_'+i,'Мой ранее сохранённый результат');
+  if ((i===23||i===39||pair)&&hasValue(legacy)){
+    html+=detail('Ранее сохранённый ответ',area('answer_'+i,'Мой прежний ответ'));
+  }
   return html;
 }
 function workshopIssue(i) {
   const f=state.fields, old=hasValue(f['answer_'+i]);
-  if (old) return null;
+  if (old && ![23,34,36,39].includes(i) && !(i===28&&f.releaseRoute)) return null;
   if (i===18) {
     for (let n=1;n<=5;n++) for (const [prefix,label] of [['bankFile','имя файла'],['bankTopic','тему']]) {
       if (!hasValue(f[prefix+n])) return [prefix+n,'Для исходника '+n+' укажи '+label+'.'];
     }
     return null;
   }
+  if (i===23){
+    if(old&&!hasValue(f.montagePair)&&!montagePairNumbers.some(n=>montagePairText(n,f)))return null;
+    for(const n of montagePairNumbers){
+      for(const [key,,,message] of montagePairFields){
+        const fieldKey=montagePairKey(n,key);
+        if(!hasValue(f[fieldKey]))return [fieldKey,`Для пары ${n} ${message}`];
+      }
+    }
+    return selectedMontagePair(f)?null:['montagePair','Выбери одну пару для первого монтажа.'];
+  }
+  if(i===25&&selectedMontagePair(f))return null;
   if (i===27) {
     const n=exportChecks.findIndex((_,n)=>!f['exportCheck'+n]);
     return n<0 ? null : ['exportCheck'+n,'Проверь файл и отметь этот пункт.'];
   }
   if (i===28) {
+    if(f.releaseRoute==='draft'){
+      if(!hasValue(f.draftLocation))return ['draftLocation','Запиши, где найти файл или черновик.'];
+      return f.draftVerified?null:['draftVerified','Открой файл или черновик и отметь, что проверил его.'];
+    }
     if(!isReelUrl(f.publishedUrl))return ['publishedUrl','Вставь ссылку на свою публикацию в Instagram.'];
     if(!KadrState.validDate(f.publishedDate))return ['publishedDate','Укажи дату публикации.'];
     if(!/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(f.publishedTime||''))return ['publishedTime','Укажи местное время публикации.'];
     return f.publishedMode?null:['publishedMode','Выбери режим публикации.'];
   }
-  if (i===34) return cycles().some(id=>f['cal_'+id+'_d1_done']) ? null : ['check_34','Отметь первый день цикла в календаре. Можно указать 0 публикаций.'];
+  if (i===34) {
+    const id=selectedCycle();
+    return id&&f['cal_'+id+'_d1_done']?null:['check_34','Отметь первый день выбранного цикла. Можно указать 0 публикаций.'];
+  }
   if (i===36) {
-    for (const [idx,row] of metricRows(f).entries()) {
+    if(f.insightRoute==='sample'){
+      const question=sampleQuestions.find(q=>f[q.key]!==q.options[q.correct]);
+      if(!question)return null;
+      return [question.key,hasValue(f[question.key])?question.hint:'Выбери ответ по учебной таблице.'];
+    }
+    const rows=metricRows(f), duplicate=duplicateMetricLink(rows);
+    if(duplicate)return [metricKey(duplicate.row,'link'),duplicate.message];
+    if(old&&!f.insightRoute&&!rows.some(row=>Object.values(row).some(hasValue)))return null;
+    for (const [idx,row] of rows.entries()) {
       for (const k of ['topic','link','mode','hours','views']) {
         const ok = k==='link' ? isReelUrl(row.link) : k==='hours' ? isCount(row.hours) && +row.hours>0 : k==='views' ? isCount(row.views) : hasValue(row[k]);
         if (!ok) return [metricKey(idx+1,k),'Ролик '+(idx+1)+'. Проверь поле «'+metricFields[k]+'».'];
@@ -201,21 +319,70 @@ function workshopIssue(i) {
     }
     return null;
   }
+  if(i===39){
+    if(old&&!experimentFields.some(([key])=>hasValue(f[key])))return null;
+    const missing=experimentFields.find(([key])=>!hasValue(f[key]));
+    return missing?[missing[0],missing[3]]:null;
+  }
   return ['answer_'+i,'Запиши результат практики.'];
 }
-function isReelUrl(value) {
-  try { const u=new URL(value); return u.protocol==='https:' && /^(www\.|m\.)?instagram\.com$/.test(u.hostname) && /^\/(?:reels?|p|share\/reel)\/[\w-]+\/?$/.test(u.pathname); }
-  catch { return false; }
+function reelIdentity(value) {
+  try {
+    const u=new URL(value), path=/^\/(reels?|p|share\/reel)\/([\w-]+)\/?$/.exec(u.pathname);
+    return u.protocol==='https:'&&/^(www\.|m\.)?instagram\.com$/.test(u.hostname)&&path
+      ? (path[1]==='share/reel'?'share/':'')+path[2] : '';
+  } catch { return ''; }
+}
+function isReelUrl(value) { return Boolean(reelIdentity(value)); }
+function duplicateMetricLink(rows){
+  const seen=new Map();
+  for(const [idx,entry] of rows.entries()){
+    const id=reelIdentity(entry.link), row=idx+1;
+    if(!id)continue;
+    if(seen.has(id))return {row,message:`В строках ${seen.get(id)} и ${row} один и тот же ролик. Вставь ссылку на другой Reel.`};
+    seen.set(id,row);
+  }
+  return null;
+}
+function metricConditionsWarning(rows){
+  const ages=new Set(rows.filter(row=>isCount(row.hours)&&Number(row.hours)>0).map(row=>Number(row.hours)));
+  const modes=new Set(rows.map(row=>row.mode).filter(hasValue));
+  return ages.size>1||modes.size>1?'Возраст или режим различаются. Для вывода сравни замеры в одинаковых условиях.':'';
+}
+function metricInputMessage(rows=metricRows(state.fields)){
+  return [duplicateMetricLink(rows)?.message,metricConditionsWarning(rows)].filter(Boolean).join(' ');
 }
 function evidence(i) {
   const f=state.fields, lines=[];
   if (i===18) for (let n=1;n<=5;n++) if (f['bankFile'+n] || f['bankTopic'+n]) lines.push([f['bankFile'+n],f['bankTopic'+n]].filter(Boolean).join(' — '));
+  if(i===23){
+    const selected=selectedMontagePair(f);
+    for(const n of montagePairNumbers){
+      const text=montagePairText(n,f);
+      if(text)lines.push('Пара '+n+(n===selected?' (для монтажа)':'')+'\n'+text);
+    }
+  }
+  if(i===25&&selectedMontagePair(f))lines.push('Хук выбранной пары: '+montageHook(f));
   if (i===27) exportChecks.forEach((v,n)=>{if(f['exportCheck'+n])lines.push('✓ '+v);});
-  if (i===28) [f.publishedUrl,[f.publishedDate,f.publishedTime,f.publishedMode].filter(Boolean).join(' · '),f.publishedPlace].filter(Boolean).forEach(v=>lines.push(v));
+  if (i===28) {
+    if(f.releaseRoute==='draft'){
+      if(hasValue(f.draftLocation))lines.push((f.draftVerified?'Проверено: ':'Файл или черновик: ')+f.draftLocation);
+    } else [f.publishedUrl,[f.publishedDate,f.publishedTime,f.publishedMode].filter(Boolean).join(' · '),f.publishedPlace].filter(Boolean).forEach(v=>lines.push(v));
+  }
   if (i===30 && f.rhythmMode) lines.push('Режим: '+f.rhythmMode);
-  if (i===34) cycles().filter(id=>f['cal_'+id+'_d1_done']).forEach(id=>lines.push(f['cal_'+id+'_start']+' · обычных '+f['cal_'+id+'_d1_main']+' · пробных '+f['cal_'+id+'_d1_trial']));
-  if (i===36) metricRows(f).filter(row=>Object.values(row).some(hasValue)).forEach((row,n)=>lines.push('Ролик '+(n+1)+'\n'+
-    Object.entries(metricFields).filter(([k])=>hasValue(row[k])).map(([k,label])=>label+': '+row[k]).join(' · ')+'\nСохранения от охвата: '+percent(row.saves,row.reach)));
+  if (i===34) {
+    const id=selectedCycle(), key='cal_'+id+'_';
+    if(id&&f[key+'d1_done'])lines.push(f[key+'start']+' · обычных '+f[key+'d1_main']+' · пробных '+f[key+'d1_trial']);
+  }
+  if (i===36) {
+    if(f.insightRoute==='sample'){
+      lines.push('Учебный разбор статистики');
+      sampleQuestions.filter(q=>hasValue(f[q.key])).forEach(q=>lines.push(q.label+' '+f[q.key]));
+    }
+    metricRows(f).filter(row=>Object.values(row).some(hasValue)).forEach((row,n)=>lines.push('Мой ролик '+(n+1)+'\n'+
+      Object.entries(metricFields).filter(([k])=>hasValue(row[k])).map(([k,label])=>label+': '+row[k]).join(' · ')+'\nСохранения от охвата: '+percent(row.saves,row.reach)));
+  }
+  if(i===39)experimentFields.filter(([key])=>hasValue(f[key])).forEach(([key,label])=>lines.push(label+': '+f[key]));
   if (hasValue(f['answer_'+i])) lines.push(f['answer_'+i]);
   return lines.join('\n');
 }
@@ -235,7 +402,7 @@ function trimTool() {
     '<div class="actions"><output id="trimOutput">'+n+'–'+(n+6)+' с</output><button class="secondary" data-trim-play>Проиграть отрезок</button></div>');
 }
 function shotPreview() {
-  const text=String(state.fields.answer_25 || state.fields.m3Hook || exampleHook);
+  const text=String(montageHook() || state.fields.m3Hook || exampleHook);
   return '<figure class="work-position"><div class="work-frame"><img src="'+clipRoot+'poster.jpg" alt="Книжная обложка на рабочем столе">'+
     '<span class="work-hook" id="positionHook">'+esc(text)+'</span><i aria-hidden="true"></i></div><figcaption>Учебная схема. Справа и внизу оставлено место для элементов Reel. Проверь свой кадр в предпросмотре Instagram.</figcaption></figure>';
 }
@@ -250,13 +417,13 @@ function firstDays() {
 function statsTable(rows) {
   if (!rows.some(r=>hasValue(r.topic))) return '<p>После заполнения трёх карточек здесь появится сравнение.</p>';
   const filled=rows.filter(r=>hasValue(r.topic));
-  const groups=new Set(filled.map(r=>r.mode+'|'+r.hours));
+  const warning=metricConditionsWarning(filled);
   return '<div class="work-table"><table><caption>Сохранения ÷ охваченные аккаунты × 100%</caption><thead><tr>'+
     ['Тема','Показ и возраст','Просмотры','Охват','Сохранения','Доля'].map(s=>'<th scope="col">'+s+'</th>').join('')+'</tr></thead><tbody>'+
     filled.map(r=>'<tr><th scope="row">'+esc(r.topic)+'</th><td>'+esc(r.mode||'—')+' · '+esc(r.hours||'—')+' ч</td>'+
     ['views','reach','saves'].map(k=>'<td>'+(isCount(r[k])?Number(r[k]).toLocaleString('ru'):'—')+'</td>').join('')+
     '<td>'+percent(r.saves,r.reach)+'</td></tr>').join('')+'</tbody></table></div>'+
-    (groups.size>1?'<p class="note">Возраст или режим различаются. Для вывода выбери замеры в одинаковых условиях.</p>':'')+
+    (warning?'<p class="note">'+warning+'</p>':'')+
     '<p class="note">Прочерк означает, что данных для расчёта пока нет.</p>';
 }
 function carried(items) {
@@ -268,7 +435,7 @@ function carried(items) {
 }
 const outcomeSources = [
   [['Исходники и темы',18],['Фрагменты для монтажа',22]],
-  [['Пары для монтажа',23],['Результат проверки экспорта',27],['Опубликованный Reel',28]],
+  [['Пары для монтажа',23],['Результат проверки экспорта',27],['Мой ролик или черновик',28]],
   [['Выбранный режим',30],['Окна публикаций',32],['Первый день календаря',34]],
   [['Видеобанк',23],['Моя публикация',28],['Ритм работы',32],['Следующий эксперимент',39]]
 ];
@@ -280,12 +447,18 @@ function workshopTools(i) {
     actionLink('https://www.pexels.com/license/','Лицензия Pexels')+actionLink('https://pixabay.com/service/license-summary/','Лицензия Pixabay')+'</div>');
   if (i===22) body+=trimTool();
   if (i===23 || i===29 || i===35 || i===41) body+=block(i===41?'Мои результаты за курс':'Что уже готово',carried(outcomeSources[Math.floor(i/6)-3]));
-  if (i===24) body+=block('Один исходник до и после монтажа','<div class="work-pair">'+clipPlayer()+clipPlayer(true)+'</div><p>'+actionLink('https://about.fb.com/news/2025/04/introducing-edits-streamlined-video-creation-app/','Edits на сайте Meta')+'</p>')+
-    block('Моя подборка из видеобанка',carried([['Текст и выбранный кадр',23]]));
+  if (i===24){
+    const selected=selectedMontagePair();
+    const pair=selected?montagePairText(selected):state.fields.answer_23;
+    body+=block('Моя пара для монтажа',
+      (hasValue(pair)?'<p class="work-result">'+esc(pair)+'</p>':'<p class="note">Выбери пару в видеобанке. Здесь появятся тема, хук, файл и отрезок.</p>')+
+      '<button class="quiet" data-lesson="23">Открыть пары в видеобанке</button>')+
+      block('Один исходник до и после монтажа','<div class="work-pair">'+clipPlayer()+clipPlayer(true)+'</div><p>'+actionLink('https://about.fb.com/news/2025/04/introducing-edits-streamlined-video-creation-app/','Edits на сайте Meta')+'</p>');
+  }
   if (i===25) body+=block('Проверь свой хук в кадре',shotPreview()+
-    (hasValue(state.fields.m3Hook)?'<button class="secondary" data-use-hook>Взять мой хук из главы 3</button>':'<button class="quiet" data-lesson="13">Выбрать свой хук в главе 3</button>'));
+    (selectedMontagePair()?'':hasValue(state.fields.m3Hook)?'<button class="secondary" data-use-hook>Взять мой хук из главы 3</button>':'<button class="quiet" data-lesson="13">Выбрать свой хук в главе 3</button>'));
   if (i===26) body+=block('Что сделать в Edits','<ol class="work-steps"><li>Добавь свой звук или доступную дорожку. Для разрешённого аудио из видео используй извлечение звука, если оно есть в твоей версии.</li><li>Совмести первый акцент с движением в кадре. Если есть речь, убавь фоновый звук и прослушай слова.</li><li>Экспортируй короткий тест и прослушай файл вне редактора.</li></ol>');
-  if (i===27 || i===28) body+=block('Текст и проверка перед выходом','<p>В предпросмотре можно проверить хук, описание и семь пунктов готовности.</p><button class="secondary" data-open-preflight>Открыть проверку ролика</button>');
+  if (i===27 || i===28) body+=block('Текст и проверка перед выходом','<p>Сюда подставятся хук из монтажа и описание из главы 3. При необходимости поправь их перед публикацией.</p><button class="secondary" data-open-preflight>Открыть проверку с текстами ролика</button>');
   if (i===29) body+=block('Найди свой случай',['Описание обрезалось при публикации','Загрузка зависла','После выхода пропал звук'].map((s,n)=>detail(s,[
     'Сверь последнюю строку с исходным текстом. Отредактируй описание, сохрани и снова открой публикацию.',
     'Открой профиль из другого экрана и проверь наличие ролика. Если его нет, вернись к загрузке и прочитай сообщение приложения.',
@@ -296,8 +469,8 @@ function workshopTools(i) {
   if (i===32) body+=block('Мой план объёма',carried([['Первые три дня',31]]));
   if (i===34) body+=block('Мой календарь',evidence(34)?'<p class="work-result">'+esc(evidence(34))+'</p>':'<p>Здесь появится запись после отметки первого дня.</p>');
   if (i===35 || i===40) body+=block('История практики','<p>В календаре доступны все созданные циклы и фактические публикации по дням.</p><button class="secondary" data-view="calendar">Открыть календарь</button>');
-  if (i===36 || i===37) body+=block('Разбор учебных чисел','<details class="work-example"><summary>Три примера в возрасте 72 часов</summary>'+statsTable(sampleStats)+'<p>Больше всего просмотров у первого ролика. У второго выше доля сохранений. Для следующей серии я выбираю показатель под свою цель.</p></details>');
-  if (i===36) body+=block('Моя опубликованная работа',carried([['Ссылка из главы 5',28]]));
+  if (i===37) body+=block('Разбор учебных чисел','<details class="work-example"><summary>Три примера в возрасте 72 часов</summary>'+statsTable(sampleStats)+'<p>Больше всего просмотров у первого ролика. У второго выше доля сохранений. Для следующей серии я выбираю показатель под свою цель.</p></details>');
+  if (i===36) body+=block('Моя работа из главы 5',carried([['Публикация или проверенный черновик',28]]));
   if (i===37) body+=block('Мои замеры',statsTable(metricRows(state.fields))+'<button class="quiet" data-lesson="36">Редактировать три замера</button>');
   if (i===38) body+=block('Как выбрать первую проверку',detail('Показателей ещё мало','Запиши время замера и проверь те же метрики через выбранное окно. Сравни со своими роликами того же возраста.')+
     detail('Зрители смотрят, но редко сохраняют','Открой описание с телефона. Найди обещанный пример или инструкцию и проверь, легко ли к нему вернуться.')+
@@ -311,6 +484,17 @@ function putWorkshopField(key, value) {
   if (!input) return;
   input.value=value;input.dispatchEvent(new Event('input',{bubbles:true}));
 }
+function syncMontagePreflight(fromMission=false){
+  const f=state.fields;
+  if(!fromMission&&f.flightSourceHook===undefined)return;
+  const hook=String(montageHook(f)||f.m3Hook||''), caption=String(f.m3Caption||'');
+  const pullHook=f.flightSourceHook!==hook, pullCaption=f.flightSourceCaption!==caption;
+  if(!pullHook&&!pullCaption)return;
+  resetChangedPreflight(pullHook?hook:f.flightHook,pullCaption?caption:f.flightCaption);
+  if(pullHook)f.flightHook=f.flightSourceHook=hook;
+  if(pullCaption)f.flightCaption=f.flightSourceCaption=caption;
+  persist();
+}
 document.addEventListener('input',event=>{
   const key=event.target.dataset?.field;
   if (key==='rhythmMode') { const box=document.querySelector('#firstDays'); if(box)box.innerHTML=firstDays(); }
@@ -319,7 +503,26 @@ document.addEventListener('input',event=>{
     document.querySelector('#trimOutput').textContent=n+'–'+(n+6)+' с';
     if(video){video.pause();trimEnd=null;if(video.readyState)video.currentTime=n;}
   }
-  if(key==='answer_25'){const hook=document.querySelector('#positionHook');if(hook)hook.textContent=event.target.value||exampleHook;}
+  if(current===25&&(key==='answer_25'||/^pair_[1-3]_montageHook$/.test(key))){
+    document.querySelector('#positionHook').textContent=montageHook()||state.fields.m3Hook||exampleHook;
+  }
+  if(current===28&&key==='releaseRoute'){
+    const draft=state.fields.releaseRoute==='draft';
+    document.querySelector('#releasePublished').hidden=draft;
+    document.querySelector('#releaseDraft').hidden=!draft;
+  }
+  if(current===36&&key==='insightRoute'){
+    const sample=state.fields.insightRoute==='sample';
+    document.querySelector('#insightOwn').hidden=sample;
+    document.querySelector('#insightSample').hidden=!sample;
+  }
+  if(current===36&&/^insight_[1-3]_(?:link|mode|hours)$/.test(key)){
+    document.querySelector('#metricInputStatus').textContent=metricInputMessage();
+  }
+  if(current===36){
+    const question=sampleQuestions.find(q=>q.key===key);
+    if(question)document.querySelector('#'+key+'Feedback').textContent=sampleMetricFeedback(question);
+  }
 });
 let trimEnd=null;
 document.addEventListener('timeupdate',event=>{
@@ -346,8 +549,12 @@ document.addEventListener('click',event=>{
     if(!state.fields.insight_1_mode && state.fields.publishedMode)putWorkshopField('insight_1_mode',state.fields.publishedMode);
   }
   if (b.hasAttribute('data-open-preflight')) {
-    if (!state.fields.flightHook) state.fields.flightHook=state.fields.answer_25||state.fields.m3Hook||'';
-    if (!state.fields.flightCaption) state.fields.flightCaption=state.fields.m3Caption||'';
-    persist();render('preflight');
+    syncMontagePreflight(true);
+    render('preflight');
+  }
+  if (b.hasAttribute('data-open-calendar-day-one')) {
+    const id=selectedCycle();
+    if(id){state.fields['cal_'+id+'_day']=1;persist();}
+    render('calendar');
   }
 });

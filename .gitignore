@@ -4,3 +4,8 @@
 /.preview-data/
 
 /ui/node_modules/
+/node_modules/
+/qa/screenshots/
+
+*.mp4
+*.mov

@@ -77,14 +77,14 @@
     const pull = pullRequested || !account;
     pullRequested = false;
     if (pull) {
-      const response = await fetch('/api/progress', {cache:'no-store',credentials:'same-origin'});
-      if (response.status === 401) {
+      const response = await fetch('/api/progress?allowGuest=1', {cache:'no-store',credentials:'same-origin'});
+      const data = response.ok ? await response.json() : null;
+      if (response.status === 401 || data?.account === null) {
         if (selectAccount(null)) redraw();
         report('Сохранение в этом браузере');
         return;
       }
       if (!response.ok) throw Error('unavailable');
-      const data = await response.json();
       if (typeof data.account !== 'string' || !Number.isSafeInteger(data.revision)) throw Error('unavailable');
       accept(data);
     }
