@@ -22,3 +22,22 @@ details.settings-step>.screen-guide+.screen-guide{border-top:1px solid #ece7f2}
 .decision-list li{margin-bottom:8px;line-height:1.5}
 @media (max-width:420px){details.settings-step>summary{gap:10px;padding:12px}details.settings-step>summary .guide-step{flex-basis:34px;height:34px;font-size:13px}.settings-step-title b{font-size:14px}}
 @media (prefers-reduced-motion:reduce){.settings-intro .settings-meter i{transition:none}}
+
+/* Chapter 1 · mission 0 «Все остальные пункты этого экрана»: titles, descriptions and intro share one left axis */
+.lesson details.screen-menu-notes>p{padding:0 20px 6px}
+.lesson details.screen-menu-notes .setting-row{padding:14px 20px}
+.lesson details.screen-menu-notes .setting-row:last-child{padding-bottom:20px}
+.lesson details.screen-menu-notes .setting-row h4{margin:0 0 4px}
+.lesson details.screen-menu-notes .setting-row p{padding:0}
+@media (max-width:480px){.lesson details.screen-menu-notes>p{padding:0 15px 6px}.lesson details.screen-menu-notes .setting-row{padding:12px 15px}.lesson details.screen-menu-notes .setting-row:last-child{padding-bottom:17px}}
+
+/* Chapter 1 · mission 0 «Защищаю доступ» walkthrough */
+.content-block .security-steps{list-style:none;display:grid;gap:12px;max-width:none;margin:18px 0 0;padding:0}
+.content-block .security-step{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:start;margin:0;padding:16px;border:1px solid #e3dced;border-radius:16px;background:#fbf9fe}
+.security-step .annotated-screen{margin:0;max-width:150px;border-width:2px;border-radius:14px;cursor:zoom-in}
+.security-copy{min-width:0}
+.security-copy .guide-step{width:36px;height:36px;border-radius:11px;font-size:13px}
+.security-copy h4{margin:10px 0 6px;font-size:16px;line-height:1.35}
+.content-block .security-copy p{margin:0}
+.content-block .security-copy .security-why{margin-top:12px;padding:12px 14px;border-left:3px solid var(--green);border-radius:10px;background:#f0faf5}
+@media (max-width:560px){.content-block .security-step{grid-template-columns:1fr;gap:14px}.security-step .annotated-screen{max-width:220px;margin:0 auto}}
