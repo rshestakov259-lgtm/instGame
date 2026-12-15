@@ -96,3 +96,16 @@
 .m3-setup-card .secondary{width:100%;min-height:44px;margin:auto 0 0}
 @media (max-width:640px){.m3-setup{grid-template-columns:1fr;gap:10px}}
 .m3-setup~.m3-prompt{margin-top:14px;padding-left:14px;padding-right:14px}
+
+/* Ch3 M4: текст правки с подставленным хуком и ником */
+.m3-fix-text{white-space:pre-line;overflow-wrap:anywhere}
+
+/* Ch3 M2: обязательный хук */
+label:has([data-field="m3Hook"])+.field-error{font-size:14px}
+.field [data-field="m3Hook"][aria-invalid="true"]{border-color:#c96a7c;box-shadow:0 0 0 3px #c96a7c24}
+
+/* Ch3 M5: исходник с миниатюрой */
+.m3-source{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start;margin-top:14px}
+.m3-source p{margin:0 0 8px}
+.m3-source-hook{font-weight:600;line-height:1.55}
+@media (max-width:420px){.m3-source{grid-template-columns:1fr;gap:12px}}
