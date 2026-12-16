@@ -109,14 +109,14 @@ test('every workshop mission renders its route, example and actual student deliv
   for(let i=18;i<42;i++){
     a.run(`render(${i},'none')`);
     const html=a.run('app.innerHTML');
-    assert.ok(html.includes('Как я это делаю') && html.includes('Разобрать на примере') && html.includes('Твоя практика'));
+    assert.ok(html.includes('Как я это делаю') && html.includes(i===18?'Разбор на примерах':'Разобрать на примере') && html.includes('Твоя практика'));
     assert.ok(html.includes('data-field="check_'+i+'"'));
     assert.equal((html.match(/class="work-steps"/g)||[]).length>=1,true);
   }
 });
 test('structured deliverables validate, flow into later missions and into the plain-text export',()=>{
   const a=app();
-  a.run(`for(let i=1;i<=5;i++){state.fields['bankFile'+i]='Файл '+i;state.fields['bankTopic'+i]='Тема '+i}
+  a.run(`for(let i=1;i<=3;i++)state.fields['bankShot'+i]='Сцена '+i+', галерея';
     state.fields.check_18=true;state.fields.check_27=true;state.fields.check_28=true;state.fields.check_34=true;state.fields.check_36=true;`);
   assert.equal(a.run('valid(18)'),true);
   assert.equal(a.run('valid(27)'),false);
@@ -133,13 +133,50 @@ test('structured deliverables validate, flow into later missions and into the pl
   assert.equal(a.run('valid(36)'),true);
   assert.match(a.run('workshopTools(37)'),/1,20%/);
   let text=a.run('materialText()');
-  for(const value of ['Файл 5','Тема 5','18:30','Сохранения от охвата: 1,20%','обычных 0'])assert.ok(text.includes(value));
+  for(const value of ['Кадр 3: Сцена 3, галерея','18:30','Сохранения от охвата: 1,20%','обычных 0'])assert.ok(text.includes(value));
   a.run("state.fields.insight_2_reach='0';state.fields.insight_2_views='0';state.fields.insight_2_saves=''");
   assert.equal(a.run('valid(36)'),true);
   assert.equal(a.run("percent('',0)"),'—');
   a.run("state.fields.insight_1_views=''");assert.equal(a.run('invalidField(36)[0]'),'insight_1_views');
   a.run("state.fields.insight_1_views='0';state.fields.insight_3_hours='24'");
   assert.match(a.run('workshopTools(37)'),/Возраст или режим различаются/);
+});
+test('mission 19 shows four local example videos, four stocks and no naming task or old training clip',()=>{
+  const a=app({},'#mission/19'), html=a.ctx.document.querySelector('#app').innerHTML;
+  const videos=[...html.matchAll(/<video ([^>]*)>/g)].map(m=>m[1]);
+  assert.deepEqual(videos.map(v=>/src="([^"]+)"/.exec(v)[1]),['good-face','good-faceless','good-pexels','bad'].map(n=>'assets/ch4-m1/'+n+'.mp4'));
+  for(const v of videos){assert.match(v,/^muted playsinline/);assert.doesNotMatch(v,/controls/);assert.ok(fs.existsSync(require('node:path').join(__dirname,'../dist',/poster="([^"]+)"/.exec(v)[1])));}
+  for(const badge of ['Годно · С лицом','Годно · Без лица','Годно · Сток (Pexels)','Брак · Не берём'])assert.ok(html.includes('>'+badge+'</strong>'));
+  for(const url of ['https://www.pexels.com/videos/','https://pixabay.com/videos/','https://mixkit.co/free-stock-video/','https://coverr.co/'])assert.ok(html.includes('href="'+url+'" target="_blank"'));
+  for(const control of ['shot-toggle','shot-progress','shot-expand'])assert.equal((html.match(new RegExp('class="'+control+'"','g'))||[]).length,4);
+  assert.match(html,/class="work-callout"/);
+  assert.equal((a.run('workshopRoute(18)').match(/<li>/g)||[]).length,3);
+  assert.doesNotMatch(html,/book-cover|bankFile|bankTopic|[Ии]мя (?:видео|файла)/);
+});
+test('mission 19 requires three shots, carries them into mission 24 and the export',async()=>{
+  const a=app({fields:{check_18:true}},'#mission/19');
+  for(const [n,value] of [[1,'Кофе <утро>, галерея'],[2,'Рыжий кот, Pexels'],[3,'Набережная, галерея']]){
+    await a.input('bankShot'+n,'  ');
+    assert.equal(a.run('invalidField(18)[0]'),'bankShot'+n);
+    await a.input('bankShot'+n,value);
+  }
+  assert.equal(a.run('valid(18)'),true);
+  a.run('render(23)');
+  assert.match(a.ctx.document.querySelector('#app').innerHTML,/Найденные кадры<\/strong><p>Кадр 1: Кофе &lt;утро&gt;, галерея\nКадр 2: Рыжий кот, Pexels\nКадр 3: Набережная, галерея<\/p>/);
+  assert.match(a.run('materialText()'),/Кадр 2: Рыжий кот, Pexels/);
+  a.run('render("materials","none")');
+  assert.match(a.ctx.document.querySelector('#app').innerHTML,/Кадр 2: Рыжий кот, Pexels/);
+});
+test('old five-file mission 19 answers stay valid, editable and exported',()=>{
+  const fields={check_18:true};
+  for(let n=1;n<=5;n++)Object.assign(fields,{['bankFile'+n]:'Файл '+n,['bankTopic'+n]:'Тема '+n});
+  const a=app({done:[18],fields},'#mission/19');
+  assert.equal(a.run('valid(18)'),true);
+  assert.match(a.run('workshopPractice(18)'),/Ранее сохранённый список[\s\S]*data-field="bankTopic5"/);
+  assert.match(a.run('materialText()'),/Файл 1 — Тема 1\n[\s\S]*Файл 5 — Тема 5/);
+  a.run("state.fields.bankShot1='Кот, Pexels'");
+  assert.equal(a.run('invalidField(18)[0]'),'bankShot2');
+  assert.match(a.run('evidence(18)'),/^Кадр 1: Кот, Pexels\nРанее сохранённый список:\nФайл 1 — Тема 1/);
 });
 test('mission 24 requires three complete pairs and carries the selected card into the Edits mission',async()=>{
   const a=app({},'#mission/24');

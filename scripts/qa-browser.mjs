@@ -294,10 +294,7 @@ async function walkCourse(page, baseURL, runName, issues, decodeMp4) {
           await fill('m3Caption', caption);
           break;
         case 19:
-          for (let n = 1; n <= 5; n++) {
-            await fill('bankFile' + n, `обложка-${n}.mp4`);
-            await fill('bankTopic' + n, `Оформление обложки ${n}`);
-          }
+          for (let n = 1; n <= 3; n++) await fill('bankShot' + n, `Обложка ${n} на столе, галерея`);
           await capture('chapter-4-mission-19', app.locator('#lesson-practice'));
           break;
         case 24:

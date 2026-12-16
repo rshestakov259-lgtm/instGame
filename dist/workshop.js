@@ -1,9 +1,7 @@
 /* Practical work for missions 19–42. Indices and answer_<id> are shared with the original workbook. */
 const workshop = [
   {
-    steps:['Открываю пять недавних вертикальных видео. Просматриваю каждое без звука: какое действие узнаётся за секунду?', 'Останавливаю кадр в начале и конце действия. Проверяю, останется ли место для двух строк текста и не попали ли в кадр адрес или переписка.', 'Даю каждому файлу понятное имя и привязываю к конкретной мысли ролика.'],
-    example:'В учебном клипе штамп оставляет оттиск на обложке. На этом фрагменте можно показать, как один заметный элемент направляет взгляд. Открытие приложения на телефоне рассказало бы уже о другой задаче.',
-    label:'Пять исходников и подходящие темы', hint:'Обложка_01 — как выбрать один акцент на обложке.'
+    steps:['Открой в галерее раздел «Видео» (не общую ленту фото) и выключи звук — подложка должна работать глазами.', 'Пролистай последние 2–3 месяца и отложи в «Избранное» 5–10 кандидатов.', 'Прогони каждый ролик через **5 правил отбора**: **вертикаль 9:16**, **длительность 6–12 секунд**, **спокойное движение без тряски и склеек**, **свободная зона под текст хука**, **без чужого текста и водяных знаков**.']
   },
   {
     steps:['Выбираю три места с разным светом и записываю по одному действию для каждого.', 'Ставлю телефон вертикально на опору. Оставляю секунду до начала движения и после остановки, снимаю 12–15 секунд.', 'Просматриваю первый дубль в полный экран. Если свет меняется или фокус ушёл на фон, переснимаю, пока всё на месте.'],
@@ -172,16 +170,85 @@ const percent = (saves, reach) => isCount(saves) && isCount(reach) && Number(rea
   ? (Number(saves) / Number(reach) * 100).toLocaleString('ru',{minimumFractionDigits:2,maximumFractionDigits:2}) + '%' : '—';
 
 function workshopRoute(i) {
-  return block('Как я это делаю','<ol class="work-steps">' + workshop[i-18].steps.map(s => '<li>' + esc(s) + '</li>').join('') + '</ol>');
+  return block('Как я это делаю','<ol class="work-steps">' + workshop[i-18].steps.map(s => '<li>' + esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>') + '</li>').join('') + '</ol>');
 }
 function workshopExample(i) {
+  if (!workshop[i-18].example) return '';
   const examples=[].concat(workshop[i-18].example);
   return '<details class="work-example"><summary>Разобрать на примере</summary>'+
     examples.map(example=>'<p>'+esc(example)+'</p>').join('')+'</details>';
 }
+const bankShots = [
+  ['bankShot1','Наливаю кофе на кухне, галерея'],
+  ['bankShot2','Рыжий кот, Pexels'],
+  ['bankShot3','Иду по набережной, снято со спины, галерея']
+];
+/* До bankShot1–3 миссия 19 хранила пять пар bankFile/bankTopic. Старые записи остаются видимыми и редактируемыми. */
+const oldBankRows = [1,2,3,4,5].map(n => ['bankFile'+n,'bankTopic'+n]);
 function bankForm() {
-  return '<div class="work-rows">' + [1,2,3,4,5].map(n => '<fieldset><legend>Исходник ' + n + '</legend><div class="work-grid">' +
-    field('bankFile'+n,'Имя видео','обложка_штамп_01') + field('bankTopic'+n,'Для какой темы','Один акцент на обложке') + '</div></fieldset>').join('') + '</div>';
+  const old=oldBankRows.flatMap(([file,topic],n)=>[[file,'Исходник '+(n+1)+': имя видео'],[topic,'Исходник '+(n+1)+': тема']])
+    .filter(([key])=>hasValue(state.fields[key]));
+  return bankShots.map(([key,hint],n)=>field(key,'Видео '+(n+1)+': что на видео и откуда',hint)).join('') +
+    (old.length?detail('Ранее сохранённый список',old.map(([key,label])=>field(key,label)).join('')):'');
+}
+const shotExamples = [
+  {file:'good-face.mp4',good:true,badge:'Годно · С лицом',text:'Базовый удобный кадр для размещения текста. Выражает конкретную эмоцию — отлично подойдёт для рассказа или информативного триггера.'},
+  {file:'good-faceless.mp4',good:true,badge:'Годно · Без лица',text:'Съёмка со спины — лицо показывать не нужно, в кадре есть живая динамика и достаточно места для текста.'},
+  {file:'good-pexels.mp4',good:true,badge:'Годно · Сток (Pexels)',text:'Тематическое видео с котом, подобранное по ключевым словам под смысл триггера (как для нашей истории про Барона), со свободным пространством под текст.'},
+  {file:'bad.mp4',good:false,badge:'Брак · Не берём',text:'Слишком короткое видео — в среднем подложки должны длиться от 6 до 12 секунд, чтобы на них можно было нормально смонтировать ролик.'}
+];
+const shotIcons='<svg class="shot-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><svg class="shot-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>';
+function shotShowcase() {
+  return '<div class="shot-grid">'+shotExamples.map(({file,good,badge,text})=>
+    '<figure class="shot-card"><div class="shot-player"><video muted playsinline disablepictureinpicture preload="metadata" aria-label="'+badge+'" poster="assets/ch4-m1/'+file.replace('.mp4','.jpg')+'" src="assets/ch4-m1/'+file+'"></video>'+
+    '<div class="shot-bar"><button type="button" class="shot-toggle" aria-label="Воспроизвести">'+shotIcons+'</button><span class="shot-progress" aria-hidden="true"><i></i></span>'+
+    '<button type="button" class="shot-expand" aria-label="Открыть на весь экран: '+badge+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></button></div></div>'+
+    '<figcaption><strong class="shot-badge '+(good?'is-good':'is-bad')+'">'+badge+'</strong><p>'+text+'</p></figcaption></figure>').join('')+'</div>';
+}
+function toggleShot(video) {
+  if (!video.paused) return video.pause();
+  document.querySelectorAll('.shot-player video').forEach(other=>{if(other!==video)other.pause();});
+  video.play().catch(error=>{if(error.name!=='AbortError')toast('Не получилось запустить видео. Попробуй ещё раз.');});
+}
+/* Просмотр видео в том же оформлении, что и лайтбокс скриншотов главы 3 (.m3-lb). */
+let shotBox=null;
+function openShot(button) {
+  closeShot();
+  const source=button.closest('.shot-player').querySelector('video'), caption=source.getAttribute('aria-label');
+  source.pause();
+  const el=document.createElement('div');
+  el.className='m3-lb shot-lb';
+  el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Видео: '+caption);
+  el.innerHTML='<div class="m3-lb-top"><span></span><button type="button" class="m3-lb-close" aria-label="Закрыть">×</button></div>'+
+    '<div class="m3-lb-stage"><div class="shot-player"><video muted playsinline loop disablepictureinpicture aria-label="'+esc(caption)+'" poster="'+source.getAttribute('poster')+'" src="'+source.getAttribute('src')+'"></video>'+
+    '<button type="button" class="shot-toggle" aria-label="Воспроизвести">'+shotIcons+'</button></div></div><p class="m3-lb-cap">'+esc(caption)+'</p>';
+  const video=el.querySelector('video');
+  video.addEventListener('loadedmetadata',()=>el.style.setProperty('--shot-ratio',video.videoWidth/video.videoHeight));
+  el.addEventListener('click',event=>{
+    if(event.target.closest('.m3-lb-close')||!event.target.closest('.shot-player,.m3-lb-cap'))closeShot();
+  });
+  document.body.appendChild(el);
+  document.documentElement.classList.add('m3-lb-lock');
+  shotBox={el,button};
+  el.querySelector('.m3-lb-close').focus();
+  toggleShot(video);
+}
+function closeShot() {
+  if(!shotBox)return;
+  const {el,button}=shotBox;
+  shotBox=null;
+  el.querySelector('video').pause();
+  el.remove();
+  document.documentElement.classList.remove('m3-lb-lock');
+  if(button.isConnected)button.focus({preventScroll:true});
+}
+function stockGuide() {
+  return '<p>Возьми вертикальное видео без авторских ограничений под тему своего хука. Четыре надёжных бесплатных стока:</p><div class="actions">'+
+    [['https://www.pexels.com/videos/','Pexels'],['https://pixabay.com/videos/','Pixabay'],['https://mixkit.co/free-stock-video/','Mixkit'],['https://coverr.co/','Coverr']]
+      .map(([url,label])=>actionLink(url,label)).join('')+'</div>'+
+    '<p><strong>Как искать:</strong> вводи ключевые слова на английском, например <code>cat</code>, <code>coffee pouring</code>, <code>city walk</code>, и включай фильтр Vertical / 9:16.</p>'+
+    '<p class="note">Фоном может стать и красивое вертикальное фото, например с Pexels или Pixabay. Как работать с ним в редакторе, разберём в главе про монтаж.</p>'+
+    '<p class="work-callout"><strong>Учти:</strong> стоки и кадры без лица — удобный вариант для старта, но без лица сложнее выстроить личный бренд, а доверие аудитории обычно ниже, чем когда зритель видит живого человека.</p>';
 }
 function montagePairsForm(){
   return '<div class="work-rows">'+montagePairNumbers.map(n=>{
@@ -267,10 +334,9 @@ function workshopIssue(i) {
   const f=state.fields, old=hasValue(f['answer_'+i]);
   if (old && ![23,34,36,39].includes(i) && !(i===28&&f.releaseRoute)) return null;
   if (i===18) {
-    for (let n=1;n<=5;n++) for (const [prefix,label] of [['bankFile','имя файла'],['bankTopic','тему']]) {
-      if (!hasValue(f[prefix+n])) return [prefix+n,'Для исходника '+n+' укажи '+label+'.'];
-    }
-    return null;
+    if (!bankShots.some(([key])=>hasValue(f[key])) && oldBankRows.flat().every(key=>hasValue(f[key]))) return null;
+    const n=bankShots.findIndex(([key])=>!hasValue(f[key]));
+    return n<0 ? null : [bankShots[n][0],'Видео '+(n+1)+': запиши, что на видео и откуда оно.'];
   }
   if (i===23){
     if(old&&!hasValue(f.montagePair)&&!montagePairNumbers.some(n=>montagePairText(n,f)))return null;
@@ -354,7 +420,12 @@ function metricInputMessage(rows=metricRows(state.fields)){
 }
 function evidence(i) {
   const f=state.fields, lines=[];
-  if (i===18) for (let n=1;n<=5;n++) if (f['bankFile'+n] || f['bankTopic'+n]) lines.push([f['bankFile'+n],f['bankTopic'+n]].filter(Boolean).join(' — '));
+  if (i===18) {
+    bankShots.forEach(([key],n)=>{if(hasValue(f[key]))lines.push('Кадр '+(n+1)+': '+f[key]);});
+    const old=oldBankRows.map(row=>row.map(key=>f[key]).filter(hasValue).join(' — ')).filter(Boolean);
+    if(old.length&&lines.length)lines.push('Ранее сохранённый список:');
+    lines.push(...old);
+  }
   if(i===23){
     const selected=selectedMontagePair(f);
     for(const n of montagePairNumbers){
@@ -434,7 +505,7 @@ function carried(items) {
   }).join('');
 }
 const outcomeSources = [
-  [['Исходники и темы',18],['Фрагменты для монтажа',22]],
+  [['Найденные кадры',18],['Фрагменты для монтажа',22]],
   [['Пары для монтажа',23],['Результат проверки экспорта',27],['Мой ролик или черновик',28]],
   [['Выбранный режим',30],['Окна публикаций',32],['Первый день календаря',34]],
   [['Видеобанк',23],['Моя публикация',28],['Ритм работы',32],['Следующий эксперимент',39]]
@@ -442,7 +513,8 @@ const outcomeSources = [
 function actionLink(url,label) { return '<a href="'+url+'" target="_blank" rel="noopener noreferrer">'+label+'</a>'; }
 function workshopTools(i) {
   let body='';
-  if (i===18 || i===20) body+=block('Материал для тренировки',clipPlayer());
+  if (i===18) body+=block('Если в телефоне пусто или блог без лица',stockGuide())+block('Разбор на примерах',shotShowcase());
+  if (i===20) body+=block('Материал для тренировки',clipPlayer());
   if (i===20) body+=block('Если берёшь кадр со стока','<p>Открой условия площадки и страницу выбранного клипа. Сохрани обе ссылки вместе с именем файла.</p><div class="actions">'+
     actionLink('https://www.pexels.com/license/','Лицензия Pexels')+actionLink('https://pixabay.com/service/license-summary/','Лицензия Pixabay')+'</div>');
   if (i===22) body+=trimTool();
@@ -524,6 +596,33 @@ document.addEventListener('input',event=>{
     if(question)document.querySelector('#'+key+'Feedback').textContent=sampleMetricFeedback(question);
   }
 });
+document.addEventListener('click',event=>{
+  const player=event.target.closest?.('.shot-player');
+  if(!player)return;
+  const expand=event.target.closest('.shot-expand');
+  if(expand)openShot(expand);
+  else if(event.target.closest('video,.shot-toggle'))toggleShot(player.querySelector('video'));
+});
+document.addEventListener('contextmenu',event=>{if(event.target.closest?.('.shot-player'))event.preventDefault();});
+document.addEventListener('keydown',event=>{
+  if(!shotBox)return;
+  if(event.key==='Escape'){event.preventDefault();closeShot();}
+  else if(event.key==='Tab'){
+    const buttons=[...shotBox.el.querySelectorAll('button')], at=buttons.indexOf(document.activeElement);
+    event.preventDefault();buttons[(at+(event.shiftKey?-1:1)+buttons.length)%buttons.length].focus();
+  }
+});
+window.addEventListener('popstate',closeShot);
+for(const type of ['play','pause'])document.addEventListener(type,event=>{
+  const player=event.target.closest?.('.shot-player');
+  if(!player)return;
+  player.classList.toggle('is-playing',type==='play');
+  player.querySelector('.shot-toggle').setAttribute('aria-label',type==='play'?'Поставить на паузу':'Воспроизвести');
+},true);
+document.addEventListener('timeupdate',event=>{
+  const video=event.target, bar=video.closest?.('.shot-player')?.querySelector('.shot-progress i');
+  if(bar&&video.duration)bar.style.transform='scaleX('+video.currentTime/video.duration+')';
+},true);
 let trimEnd=null;
 document.addEventListener('timeupdate',event=>{
   const video=event.target;

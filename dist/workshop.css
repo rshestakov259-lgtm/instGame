@@ -34,4 +34,28 @@
 .cloud-card {grid-column:1 / -1}
 .cloud-card .actions {align-items:center}
 #cloudIndicator {cursor:pointer;color:inherit;border:0;background:transparent;font:inherit;text-decoration:underline;text-underline-offset:.2em}
+.shot-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem;margin:.5rem 0}
+.shot-card {min-width:0;margin:0;padding:.75rem;display:grid;grid-template-columns:minmax(0,9.5rem) minmax(0,1fr);gap:.85rem;align-items:start;border:1px solid #ded7eb;border-radius:14px}
+.shot-player {position:relative;overflow:hidden;aspect-ratio:9/16;border-radius:10px;background:#24222b}
+.shot-player video {display:block;width:100%;height:100%;object-fit:contain;cursor:pointer}
+.shot-bar {position:absolute;inset:auto 0 0;display:flex;align-items:center;gap:.15rem;padding-top:1.25rem;color:#fff;background:linear-gradient(transparent,#000b);pointer-events:none}
+.shot-bar button {flex:0 0 44px;width:44px;height:44px;display:grid;place-items:center;padding:0;border:0;background:transparent;color:inherit;cursor:pointer;pointer-events:auto}
+.shot-bar svg {width:20px;height:20px}
+.shot-player button:focus-visible {outline:2px solid #c9b0e2;outline-offset:-4px;border-radius:12px}
+.shot-progress {flex:1;height:3px;overflow:hidden;border-radius:3px;background:#fff5}
+.shot-progress i {display:block;height:100%;background:#fff;transform:scaleX(0);transform-origin:left}
+.shot-pause,.is-playing .shot-play {display:none}
+.is-playing .shot-pause {display:block}
+.shot-lb .m3-lb-stage {container-type:size}
+.shot-lb .shot-player {flex:none;width:min(100cqw,100cqh*var(--shot-ratio,.5625));aspect-ratio:var(--shot-ratio,.5625);border-radius:12px}
+.shot-lb .shot-toggle {position:absolute;inset:0;width:100%;height:100%;display:grid;place-items:center;padding:0;border:0;background:transparent;color:#fff;cursor:pointer}
+.shot-lb .shot-toggle svg {width:72px;height:72px;padding:16px;border-radius:50%;background:#0009}
+.shot-lb .is-playing .shot-toggle svg {display:none}
+.shot-card figcaption {min-width:0;font-size:.9375rem;line-height:1.45}
+.shot-card figcaption p {margin:.6rem 0 0}
+.shot-badge {display:inline-block;padding:.25rem .6rem;border-radius:8px;font-size:.8125rem;line-height:1.3}
+.shot-badge.is-good {color:#1d5a37;background:#e0f3e6}
+.shot-badge.is-bad {color:#8f2323;background:#fbe4e2}
+.work-callout {margin:1rem 0 0;padding:.85rem 1rem;border:1px solid #ecd9a4;border-radius:12px;background:#fff6dc;color:#4d3b10;line-height:1.5}
+@media(max-width:1180px){.shot-grid{grid-template-columns:1fr}}
 @media(max-width:560px){.work-grid{grid-template-columns:1fr}.work-position{align-items:flex-start}.work-rows fieldset{padding:.6rem}.work-days>div{padding:.45rem}.work-table td,.work-table th{padding:.45rem}.work-pair{gap:.55rem}}
