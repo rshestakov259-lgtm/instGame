@@ -57,5 +57,8 @@
 .shot-badge.is-good {color:#1d5a37;background:#e0f3e6}
 .shot-badge.is-bad {color:#8f2323;background:#fbe4e2}
 .work-callout {margin:1rem 0 0;padding:.85rem 1rem;border:1px solid #ecd9a4;border-radius:12px;background:#fff6dc;color:#4d3b10;line-height:1.5}
+.shot-card:last-child:nth-child(odd) {grid-column:1 / -1}
+div.work-callout {margin:1rem 0;font-size:1rem}
+.work-callout ul {display:grid;gap:.6rem;margin:.6rem 0 0;padding-left:1.2rem}
 @media(max-width:1180px){.shot-grid{grid-template-columns:1fr}}
 @media(max-width:560px){.work-grid{grid-template-columns:1fr}.work-position{align-items:flex-start}.work-rows fieldset{padding:.6rem}.work-days>div{padding:.45rem}.work-table td,.work-table th{padding:.45rem}.work-pair{gap:.55rem}}

@@ -4,9 +4,7 @@ const workshop = [
     steps:['Открой в галерее раздел «Видео» (не общую ленту фото) и выключи звук — подложка должна работать глазами.', 'Пролистай последние 2–3 месяца и отложи в «Избранное» 5–10 кандидатов.', 'Прогони каждый ролик через **5 правил отбора**: **вертикаль 9:16**, **длительность 6–12 секунд**, **спокойное движение без тряски и склеек**, **свободная зона под текст хука**, **без чужого текста и водяных знаков**.']
   },
   {
-    steps:['Выбираю три места с разным светом и записываю по одному действию для каждого.', 'Ставлю телефон вертикально на опору. Оставляю секунду до начала движения и после остановки, снимаю 12–15 секунд.', 'Просматриваю первый дубль в полный экран. Если свет меняется или фокус ушёл на фон, переснимаю, пока всё на месте.'],
-    example:'У окна снимаю, как открываю книгу. За столом ставлю штамп на листе. На полке вынимаю нужный том. На все три кадра отвожу пятнадцать минут после обеда.',
-    label:'Где, что и когда я сниму', hint:'Среда, 14:00. У окна — открываю книгу. За столом — …'
+    steps:['**База камеры и света:** протри линзу, включи **вертикаль 9:16** (1080p или 4K, 30–60 fps), встань **лицом или вполоборота к свету** (к окну или улице), а не спиной к нему.', '**Сними 3 дубля за один подход:** в одной локации сделай **3 разных действия или ракурса по 10–15 секунд** (с запасом, чтобы потом спокойно выбрать чистые 6–12 сек). Не переживай, если в начале ещё заходишь в кадр или стоишь крупно — **на монтаже видео легко подрезать и кадрировать** под текст.', '**Проверь дубль сразу на месте:** открой видео **без звука** — проверь резкость, свет и отсутствие тряски. Если картинка мыльная или тёмная — пересними сразу, пока не ушёл с локации.']
   },
   {
     steps:['Подбираю три действия, которые понятны по рукам, предмету или экрану без портрета.', 'Для чужого исходника открываю страницу конкретного клипа и условия использования. Записываю автора, ссылку и выбранный фрагмент.', 'Если источник проверить нельзя, снимаю свой дубль. В учебной анимации ниже можно потренироваться прямо сейчас.'],
@@ -191,6 +189,24 @@ function bankForm() {
   return bankShots.map(([key,hint],n)=>field(key,'Видео '+(n+1)+': что на видео и откуда',hint)).join('') +
     (old.length?detail('Ранее сохранённый список',old.map(([key,label])=>field(key,label)).join('')):'');
 }
+const takeShots = [
+  ['takeShot1','Сижу с ноутбуком у окна, 12 сек'],
+  ['takeShot2','Наливаю кофе на кухне, 14 сек'],
+  ['takeShot3','Иду по набережной, 11 сек']
+];
+function takeForm() {
+  return takeShots.map(([key,hint],n)=>field(key,'Видео '+(n+1)+': что снял и где',hint)).join('');
+}
+const takeExamples = [
+  {file:'shoot-1.mp4',good:true,badge:'Годно · Сразу готово',text:'Сижу с ноутбуком за столиком — над головой уже есть свободное место. Такое видео можно брать в работу почти без обрезки и сразу ставить триггер сверху.'},
+  {file:'shoot-reframe.mp4',good:true,badge:'Годно · Под обрезку',text:'Видео начинается с пустого кадра, и только потом я подхожу и сажусь за стол. Если нужно сразу быть в кадре с первой секунды, видео не бракуем — просто подрезаем начало до момента, когда я уже сижу.'},
+  {file:'shoot-2.mp4',good:true,badge:'Годно · Под укрупнение',text:'Сажусь за стол в чистой локации. Здесь лучше подрезать начало до момента, когда я уже сижу, чуть укрупнить кадр и сдвинуть меня ближе к верхнему краю. Тогда текст отлично ляжет в нижней части видео — на чистом фоне он будет хорошо читаться.'}
+];
+function takeCallout() {
+  return '<div class="work-callout"><strong>Не удаляй дубль раньше времени — на монтаже его легко поправить</strong><ul>'+
+    '<li><strong>Подрезать можно с двух концов:</strong> если в начале ты ещё заходишь в кадр или поправляешь камеру, а в конце тянешься нажать «Стоп» — это не брак. На монтаже начало сдвигается вперёд, а конец подтягивается ближе к началу, оставляя чистую середину.</li>'+
+    '<li><strong>Кадр можно укрупнить и сдвинуть:</strong> не обязательно, чтобы место под текст выглядело идеально сразу при съёмке. Видео можно приблизить, чуть сместить края, а текст поставить не только над головой, но и в нижней части кадра. Как именно обрезать и форматировать подложку — разберём дальше в главе про монтаж.</li></ul></div>';
+}
 const shotExamples = [
   {file:'good-face.mp4',good:true,badge:'Годно · С лицом',text:'Базовый удобный кадр для размещения текста. Выражает конкретную эмоцию — отлично подойдёт для рассказа или информативного триггера.'},
   {file:'good-faceless.mp4',good:true,badge:'Годно · Без лица',text:'Съёмка со спины — лицо показывать не нужно, в кадре есть живая динамика и достаточно места для текста.'},
@@ -198,9 +214,9 @@ const shotExamples = [
   {file:'bad.mp4',good:false,badge:'Брак · Не берём',text:'Слишком короткое видео — в среднем подложки должны длиться от 6 до 12 секунд, чтобы на них можно было нормально смонтировать ролик.'}
 ];
 const shotIcons='<svg class="shot-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><svg class="shot-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>';
-function shotShowcase() {
-  return '<div class="shot-grid">'+shotExamples.map(({file,good,badge,text})=>
-    '<figure class="shot-card"><div class="shot-player"><video muted playsinline disablepictureinpicture preload="metadata" aria-label="'+badge+'" poster="assets/ch4-m1/'+file.replace('.mp4','.jpg')+'" src="assets/ch4-m1/'+file+'"></video>'+
+function shotShowcase(folder,examples) {
+  return '<div class="shot-grid">'+examples.map(({file,good,badge,text})=>
+    '<figure class="shot-card"><div class="shot-player"><video muted playsinline disablepictureinpicture preload="metadata" aria-label="'+badge+'" poster="assets/'+folder+'/'+file.replace('.mp4','.jpg')+'" src="assets/'+folder+'/'+file+'"></video>'+
     '<div class="shot-bar"><button type="button" class="shot-toggle" aria-label="Воспроизвести">'+shotIcons+'</button><span class="shot-progress" aria-hidden="true"><i></i></span>'+
     '<button type="button" class="shot-expand" aria-label="Открыть на весь экран: '+badge+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></button></div></div>'+
     '<figcaption><strong class="shot-badge '+(good?'is-good':'is-bad')+'">'+badge+'</strong><p>'+text+'</p></figcaption></figure>').join('')+'</div>';
@@ -301,6 +317,7 @@ function workshopPractice(i) {
   const pair=i===25?selectedMontagePair():null;
   let html;
   if (i===18) html=bankForm();
+  else if (i===19) html=takeForm();
   else if (i===23) html=montagePairsForm();
   else if (pair) html='<p class="note">В предпросмотре уже есть хук из выбранной пары. Если нужно, уточни его здесь.</p>'+
     area(montagePairKey(pair,'montageHook'),'Моя правка хука (необязательно)','Запиши новый вариант хука.');
@@ -324,7 +341,7 @@ function workshopPractice(i) {
   } else if (i===34) html='<button class="secondary" data-open-calendar-day-one>Заполнить первый день в календаре</button>';
   else if (i===39) html=experimentFields.map(([key,label,hint])=>area(key,label,hint)).join('');
   else html=area('answer_'+i,w.label,w.hint);
-  if ([18,27,28,34,36].includes(i) && hasValue(legacy)) html += area('answer_'+i,'Мой ранее сохранённый результат');
+  if ([18,19,27,28,34,36].includes(i) && hasValue(legacy)) html += area('answer_'+i,'Мой ранее сохранённый результат');
   if ((i===23||i===39||pair)&&hasValue(legacy)){
     html+=detail('Ранее сохранённый ответ',area('answer_'+i,'Мой прежний ответ'));
   }
@@ -337,6 +354,10 @@ function workshopIssue(i) {
     if (!bankShots.some(([key])=>hasValue(f[key])) && oldBankRows.flat().every(key=>hasValue(f[key]))) return null;
     const n=bankShots.findIndex(([key])=>!hasValue(f[key]));
     return n<0 ? null : [bankShots[n][0],'Видео '+(n+1)+': запиши, что на видео и откуда оно.'];
+  }
+  if (i===19) {
+    const n=takeShots.findIndex(([key])=>!hasValue(f[key]));
+    return n<0 ? null : [takeShots[n][0],'Видео '+(n+1)+': запиши, что снял и где.'];
   }
   if (i===23){
     if(old&&!hasValue(f.montagePair)&&!montagePairNumbers.some(n=>montagePairText(n,f)))return null;
@@ -421,10 +442,14 @@ function metricInputMessage(rows=metricRows(state.fields)){
 function evidence(i) {
   const f=state.fields, lines=[];
   if (i===18) {
-    bankShots.forEach(([key],n)=>{if(hasValue(f[key]))lines.push('Кадр '+(n+1)+': '+f[key]);});
+    bankShots.forEach(([key],n)=>{if(hasValue(f[key]))lines.push('Видео '+(n+1)+': '+f[key]);});
     const old=oldBankRows.map(row=>row.map(key=>f[key]).filter(hasValue).join(' — ')).filter(Boolean);
     if(old.length&&lines.length)lines.push('Ранее сохранённый список:');
     lines.push(...old);
+  }
+  if (i===19) {
+    takeShots.forEach(([key],n)=>{if(hasValue(f[key]))lines.push('Видео '+(n+1)+': '+f[key]);});
+    if(lines.length&&hasValue(f.answer_19))lines.push('Ранее сохранённый ответ:');
   }
   if(i===23){
     const selected=selectedMontagePair(f);
@@ -505,7 +530,7 @@ function carried(items) {
   }).join('');
 }
 const outcomeSources = [
-  [['Найденные кадры',18],['Фрагменты для монтажа',22]],
+  [['Найденные видео',18],['Снятые видео',19],['Фрагменты для монтажа',22]],
   [['Пары для монтажа',23],['Результат проверки экспорта',27],['Мой ролик или черновик',28]],
   [['Выбранный режим',30],['Окна публикаций',32],['Первый день календаря',34]],
   [['Видеобанк',23],['Моя публикация',28],['Ритм работы',32],['Следующий эксперимент',39]]
@@ -513,7 +538,8 @@ const outcomeSources = [
 function actionLink(url,label) { return '<a href="'+url+'" target="_blank" rel="noopener noreferrer">'+label+'</a>'; }
 function workshopTools(i) {
   let body='';
-  if (i===18) body+=block('Если в телефоне пусто или блог без лица',stockGuide())+block('Разбор на примерах',shotShowcase());
+  if (i===18) body+=block('Если в телефоне пусто или блог без лица',stockGuide())+block('Разбор на примерах',shotShowcase('ch4-m1',shotExamples));
+  if (i===19) body+=takeCallout()+block('Разбор на примерах',shotShowcase('ch4-m2',takeExamples));
   if (i===20) body+=block('Материал для тренировки',clipPlayer());
   if (i===20) body+=block('Если берёшь кадр со стока','<p>Открой условия площадки и страницу выбранного клипа. Сохрани обе ссылки вместе с именем файла.</p><div class="actions">'+
     actionLink('https://www.pexels.com/license/','Лицензия Pexels')+actionLink('https://pixabay.com/service/license-summary/','Лицензия Pixabay')+'</div>');

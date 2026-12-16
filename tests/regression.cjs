@@ -109,7 +109,7 @@ test('every workshop mission renders its route, example and actual student deliv
   for(let i=18;i<42;i++){
     a.run(`render(${i},'none')`);
     const html=a.run('app.innerHTML');
-    assert.ok(html.includes('Как я это делаю') && html.includes(i===18?'Разбор на примерах':'Разобрать на примере') && html.includes('Твоя практика'));
+    assert.ok(html.includes('Как я это делаю') && html.includes(i<20?'Разбор на примерах':'Разобрать на примере') && html.includes('Твоя практика'));
     assert.ok(html.includes('data-field="check_'+i+'"'));
     assert.equal((html.match(/class="work-steps"/g)||[]).length>=1,true);
   }
@@ -133,7 +133,7 @@ test('structured deliverables validate, flow into later missions and into the pl
   assert.equal(a.run('valid(36)'),true);
   assert.match(a.run('workshopTools(37)'),/1,20%/);
   let text=a.run('materialText()');
-  for(const value of ['Кадр 3: Сцена 3, галерея','18:30','Сохранения от охвата: 1,20%','обычных 0'])assert.ok(text.includes(value));
+  for(const value of ['Видео 3: Сцена 3, галерея','18:30','Сохранения от охвата: 1,20%','обычных 0'])assert.ok(text.includes(value));
   a.run("state.fields.insight_2_reach='0';state.fields.insight_2_views='0';state.fields.insight_2_saves=''");
   assert.equal(a.run('valid(36)'),true);
   assert.equal(a.run("percent('',0)"),'—');
@@ -162,10 +162,10 @@ test('mission 19 requires three shots, carries them into mission 24 and the expo
   }
   assert.equal(a.run('valid(18)'),true);
   a.run('render(23)');
-  assert.match(a.ctx.document.querySelector('#app').innerHTML,/Найденные кадры<\/strong><p>Кадр 1: Кофе &lt;утро&gt;, галерея\nКадр 2: Рыжий кот, Pexels\nКадр 3: Набережная, галерея<\/p>/);
-  assert.match(a.run('materialText()'),/Кадр 2: Рыжий кот, Pexels/);
+  assert.match(a.ctx.document.querySelector('#app').innerHTML,/Найденные видео<\/strong><p>Видео 1: Кофе &lt;утро&gt;, галерея\nВидео 2: Рыжий кот, Pexels\nВидео 3: Набережная, галерея<\/p>/);
+  assert.match(a.run('materialText()'),/Видео 2: Рыжий кот, Pexels/);
   a.run('render("materials","none")');
-  assert.match(a.ctx.document.querySelector('#app').innerHTML,/Кадр 2: Рыжий кот, Pexels/);
+  assert.match(a.ctx.document.querySelector('#app').innerHTML,/Видео 2: Рыжий кот, Pexels/);
 });
 test('old five-file mission 19 answers stay valid, editable and exported',()=>{
   const fields={check_18:true};
@@ -176,7 +176,41 @@ test('old five-file mission 19 answers stay valid, editable and exported',()=>{
   assert.match(a.run('materialText()'),/Файл 1 — Тема 1\n[\s\S]*Файл 5 — Тема 5/);
   a.run("state.fields.bankShot1='Кот, Pexels'");
   assert.equal(a.run('invalidField(18)[0]'),'bankShot2');
-  assert.match(a.run('evidence(18)'),/^Кадр 1: Кот, Pexels\nРанее сохранённый список:\nФайл 1 — Тема 1/);
+  assert.match(a.run('evidence(18)'),/^Видео 1: Кот, Pexels\nРанее сохранённый список:\nФайл 1 — Тема 1/);
+});
+test('mission 20 shows three local takes in the custom player and a callout with two tips',()=>{
+  const a=app({},'#mission/20'), html=a.ctx.document.querySelector('#app').innerHTML;
+  const videos=[...html.matchAll(/<video ([^>]*)>/g)].map(m=>m[1]);
+  assert.deepEqual(videos.map(v=>/src="([^"]+)"/.exec(v)[1]),['shoot-1','shoot-reframe','shoot-2'].map(n=>'assets/ch4-m2/'+n+'.mp4'));
+  for(const v of videos){assert.match(v,/^muted playsinline/);assert.doesNotMatch(v,/controls/);assert.ok(fs.existsSync(require('node:path').join(__dirname,'../dist',/poster="([^"]+)"/.exec(v)[1])));}
+  for(const badge of ['Годно · Сразу готово','Годно · Под укрупнение','Годно · Под обрезку'])assert.ok(html.includes('>'+badge+'</strong>'));
+  for(const control of ['shot-toggle','shot-progress','shot-expand'])assert.equal((html.match(new RegExp('class="'+control+'"','g'))||[]).length,3);
+  assert.equal((a.run('workshopRoute(19)').match(/<li><strong>/g)||[]).length,3);
+  assert.equal((a.run('takeCallout()').match(/<li>/g)||[]).length,2);
+  assert.doesNotMatch(html,/\*\*|data-field="answer_19"/);
+});
+test('mission 20 requires three takes, carries them into mission 24, the backpack and the export',async()=>{
+  const a=app({fields:{check_19:true}},'#mission/20');
+  for(const [n,value] of [[1,'Ноутбук <у окна>, 12 сек'],[2,'Кофе на кухне, 14 сек'],[3,'Набережная, 11 сек']]){
+    await a.input('takeShot'+n,'  ');
+    assert.equal(a.run('invalidField(19)[0]'),'takeShot'+n);
+    await a.input('takeShot'+n,value);
+  }
+  assert.equal(a.run('valid(19)'),true);
+  a.run('render(23)');
+  assert.match(a.ctx.document.querySelector('#app').innerHTML,/Снятые видео<\/strong><p>Видео 1: Ноутбук &lt;у окна&gt;, 12 сек\nВидео 2: Кофе на кухне, 14 сек\nВидео 3: Набережная, 11 сек<\/p>/);
+  assert.match(a.run('materialText()'),/Видео 2: Кофе на кухне, 14 сек/);
+  a.run('render("materials","none")');
+  assert.match(a.ctx.document.querySelector('#app').innerHTML,/Видео 3: Набережная, 11 сек/);
+});
+test('old mission 20 shooting plan stays valid, editable and exported next to new takes',()=>{
+  const a=app({done:[19],fields:{check_19:true,answer_19:'Среда, 14:00. У окна'}},'#mission/20');
+  assert.equal(a.run('valid(19)'),true);
+  assert.match(a.run('workshopPractice(19)'),/data-field="takeShot3"[\s\S]*data-field="answer_19"/);
+  assert.equal(a.run('evidence(19)'),'Среда, 14:00. У окна');
+  a.run("state.fields.takeShot1='Кофе, 14 сек'");
+  assert.equal(a.run('evidence(19)'),'Видео 1: Кофе, 14 сек\nРанее сохранённый ответ:\nСреда, 14:00. У окна');
+  assert.match(a.run('materialText()'),/Среда, 14:00\. У окна/);
 });
 test('mission 24 requires three complete pairs and carries the selected card into the Edits mission',async()=>{
   const a=app({},'#mission/24');

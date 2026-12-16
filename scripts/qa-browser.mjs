@@ -35,7 +35,6 @@ const answers = {
   8: 'https://www.instagram.com/reel/KadrQA01/',
   9: 'Конкурент делает читаемые книжные обложки.',
   12: 'Сравни размер и контраст заголовков.',
-  20: 'Пять исходников в папке «Видеобанк».',
   21: 'Использую своё видео с обложкой книги.',
   22: 'Снимаю крупный план обложки в мягком свете.',
   23: 'Выбираю отрезок 00:03–00:09.',
@@ -297,6 +296,19 @@ async function walkCourse(page, baseURL, runName, issues, decodeMp4) {
           for (let n = 1; n <= 3; n++) await fill('bankShot' + n, `Обложка ${n} на столе, галерея`);
           await capture('chapter-4-mission-19', app.locator('#lesson-practice'));
           break;
+        case 20: {
+          assert.equal(await app.locator('.shot-card').count(), 3);
+          assert.equal(await app.locator('.shot-card video[controls]').count(), 0);
+          await app.locator('.shot-expand').last().click();
+          const lightbox = page.locator('.shot-lb');
+          await lightbox.waitFor();
+          assert.equal(await lightbox.locator('video').evaluate(video => video.muted && !video.controls), true);
+          await page.keyboard.press('Escape');
+          await lightbox.waitFor({ state: 'detached' });
+          for (let n = 1; n <= 3; n++) await fill('takeShot' + n, `Листаю книгу ${n} у окна, 12 сек`);
+          await capture('chapter-4-mission-20', app.locator('#lesson-practice'));
+          break;
+        }
         case 24:
           for (const [index, pair] of pairs.entries()) {
             for (const [key, value] of Object.entries(pair)) await fill(`pair_${index + 1}_${key}`, value);
