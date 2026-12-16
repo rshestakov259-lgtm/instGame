@@ -7,9 +7,7 @@ const workshop = [
     steps:['**База камеры и света:** протри линзу, включи **вертикаль 9:16** (1080p или 4K, 30–60 fps), встань **лицом или вполоборота к свету** (к окну или улице), а не спиной к нему.', '**Сними 3 дубля за один подход:** в одной локации сделай **3 разных действия или ракурса по 10–15 секунд** (с запасом, чтобы потом спокойно выбрать чистые 6–12 сек). Не переживай, если в начале ещё заходишь в кадр или стоишь крупно — **на монтаже видео легко подрезать и кадрировать** под текст.', '**Проверь дубль сразу на месте:** открой видео **без звука** — проверь резкость, свет и отсутствие тряски. Если картинка мыльная или тёмная — пересними сразу, пока не ушёл с локации.']
   },
   {
-    steps:['Подбираю три действия, которые понятны по рукам, предмету или экрану без портрета.', 'Для чужого исходника открываю страницу конкретного клипа и условия использования. Записываю автора, ссылку и выбранный фрагмент.', 'Если источник проверить нельзя, снимаю свой дубль. В учебной анимации ниже можно потренироваться прямо сейчас.'],
-    example:'Для книжного блога подойдут три разных действия: развернуть обложку, приклеить закладку, поставить книгу на полку. Каждое можно снять руками за один дубль.',
-    label:'Три сюжета без лица и источник кадров', hint:'1. Закладка крупным планом — сниму сам. 2. …'
+    steps:['**Выбери один формат и придерживайся его:** для блога без лица есть два рабочих варианта — либо **снимать себя со спины** (в движении или за каким-то делом), либо брать **подложки со стоков** (Pexels, Pixabay из Миссии 1). Главное правило — **не смешивать форматы**: если чередовать свои видео со спины и стоковые ролики, блог теряет узнаваемость. И зрители, и алгоритмы лучше реагируют, когда аккаунт долго выходит в одном цельном стиле.', '**Подбирай видео под настроение текста, а в идеале — под его сюжет:** базовый уровень — попасть в **эмоцию и атмосферу** (например, спокойное море или пирс под вдумчивую историю). Но самый сильный отклик даёт **точное совпадение настроения и действия**: если в тексте речь идёт о рыбаке, лучше всего поставить видео, где человек действительно ловит рыбу.', '**Объедини стоковые видео общим фильтром:** если ты работаешь со стоками, роликам нужна единая обработка, чтобы лента выглядела как авторский профиль, а не случайный набор чужих видео. *Пример из моей практики:* я начинал со стоков в цвете, но позже перевёл весь профиль в **чёрно-белую гамму с лёгкой зернистостью** и стал применять этот фильтр к каждой подложке.']
   },
   {
     steps:['В галерее создаю три альбома для исходников, выбранных фрагментов и публикаций.', 'Имя строю из темы, действия и номера дубля. Оригинал оставляю там, где его легко найти.', 'Для использованного кадра записываю отрезок и дату выхода. Проверяю, что нужный исходник находится по этой записи.'],
@@ -168,7 +166,7 @@ const percent = (saves, reach) => isCount(saves) && isCount(reach) && Number(rea
   ? (Number(saves) / Number(reach) * 100).toLocaleString('ru',{minimumFractionDigits:2,maximumFractionDigits:2}) + '%' : '—';
 
 function workshopRoute(i) {
-  return block('Как я это делаю','<ol class="work-steps">' + workshop[i-18].steps.map(s => '<li>' + esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>') + '</li>').join('') + '</ol>');
+  return block('Как я это делаю','<ol class="work-steps">' + workshop[i-18].steps.map(s => '<li>' + esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>') + '</li>').join('') + '</ol>');
 }
 function workshopExample(i) {
   if (!workshop[i-18].example) return '';
@@ -207,6 +205,32 @@ function takeCallout() {
     '<li><strong>Подрезать можно с двух концов:</strong> если в начале ты ещё заходишь в кадр или поправляешь камеру, а в конце тянешься нажать «Стоп» — это не брак. На монтаже начало сдвигается вперёд, а конец подтягивается ближе к началу, оставляя чистую середину.</li>'+
     '<li><strong>Кадр можно укрупнить и сдвинуть:</strong> не обязательно, чтобы место под текст выглядело идеально сразу при съёмке. Видео можно приблизить, чуть сместить края, а текст поставить не только над головой, но и в нижней части кадра. Как именно обрезать и форматировать подложку — разберём дальше в главе про монтаж.</li></ul></div>';
 }
+const facelessFields = [
+  ['facelessStyle','Твой единый формат и стиль обработки','Стоки (Pexels), чёрно-белый фильтр с лёгкой зернистостью','Формат и стиль','Запиши свой формат и стиль обработки.'],
+  ...['Рыбак на пирсе — под спокойную историю о терпении','Дорога из окна машины — под размышление о переменах','Руки готовят кофе — под утренний совет'].map((hint,n)=>
+    ['facelessShot'+(n+1),'Видео '+(n+1)+': что в кадре и под какой сюжет или эмоцию',hint,'Видео '+(n+1),'Видео '+(n+1)+': запиши, что в кадре и под какой сюжет или эмоцию.'])
+];
+const facelessExamples = [
+  {file:'faceless-1.mp4',good:true,hasAudio:true,badge:'Переход к единому стилю',text:'Двое сидят рядом у воды, над ними по мосту едут машины. Спокойная сцена поддерживает текст о взаимопонимании в паре. Видео вышло в цвете, ещё до перехода на чёрно-белый стиль. Я оставил его в закреплённых за сильный результат и поставил чёрно-белую обложку с машиной, чтобы профиль выглядел цельно.',
+    metrics:'4,99 млн просмотров · 56,7 тыс. лайков · 65,2 тыс. отправок · 2 185 подписок',stats:'faceless-1-stats.jpg'},
+  {file:'faceless-2.mp4',good:true,hasAudio:true,badge:'Единый стиль · Настроение',text:'Чёрная птица крупным планом, почти без движения. В тексте о ней ни слова, но её внимательный взгляд создаёт ощущение тайны и поддерживает фразу о знаках, которые нельзя пропустить. Тёмные перья стали ровным фоном, и белый текст легко читается.',
+    metrics:'2,95 млн просмотров · 17,9 тыс. лайков · 5,2 тыс. отправок · 2 347 подписок',stats:'faceless-2-stats.jpg'},
+  {file:'faceless-3.mp4',good:true,hasAudio:true,badge:'Единый стиль · Сюжет и эмоция',text:'Мальчик сидит на плечах у мужчины, перед ними горы. В тексте сын говорит: «Я сам себя спасу», и смеются все, кроме отца. Здесь совпадают и настроение, и герои: видео продолжает историю, а не просто украшает её.',
+    metrics:'3,2 млн просмотров · 92,3 тыс. лайков · 6,5 тыс. отправок · 1 673 подписки',stats:'faceless-3-stats.jpg'}
+];
+function facelessCallout() {
+  return '<div class="work-callout"><strong>Кому подходит формат без лица</strong><ul>'+
+    '<li><strong>Хороший вариант для старта</strong>, если ты пока чувствуешь стеснение перед камерой, строишь блог вокруг конкретного дела или процесса, либо хочешь начать с <strong>тренировочного аккаунта</strong> — спокойно освоить механику площадки и понять, как работают охваты, прежде чем выходить в кадр.</li>'+
+    '<li><strong>Если стеснения перед камерой нет</strong>, а твоя цель — <strong>личный бренд или экспертный блог</strong>, лучше сразу начинать снимать с лицом.</li></ul></div>';
+}
+function profileGrid() {
+  const cap='Мой профиль: стоковые видео в одном чёрно-белом стиле';
+  return '<div class="profile-grid"><button type="button" data-m3-zoom="assets/ch4-m3/profile-grid.jpg" data-m3-zoom-cap="'+cap+'" aria-label="Открыть на весь экран: сетка профиля">'+
+    '<img src="assets/ch4-m3/profile-grid.jpg" alt="Сетка профиля: чёрно-белые обложки роликов, три из них закреплены" width="1245" height="2560" loading="lazy"></button><div>'+
+    '<p>Это стоковые видео из разных источников: птица, олень, море, ночной город. <strong>Чёрно-белый фильтр с лёгкой зернистостью</strong> собирает их в цельный профиль одного автора.</p>'+
+    '<p>Три ролика со значком булавки закреплены вверху профиля. Это самые сильные примеры, ниже они разобраны в том же порядке.</p>'+
+    '<p><strong>Если перейдёшь к единому стилю позже,</strong> удачные цветные видео удалять не нужно. Поставь им обложку в новом стиле. Так сделано у первого закреплённого ролика: само видео цветное, а обложка с машиной чёрно-белая.</p></div></div>';
+}
 const shotExamples = [
   {file:'good-face.mp4',good:true,badge:'Годно · С лицом',text:'Базовый удобный кадр для размещения текста. Выражает конкретную эмоцию — отлично подойдёт для рассказа или информативного триггера.'},
   {file:'good-faceless.mp4',good:true,badge:'Годно · Без лица',text:'Съёмка со спины — лицо показывать не нужно, в кадре есть живая динамика и достаточно места для текста.'},
@@ -214,31 +238,38 @@ const shotExamples = [
   {file:'bad.mp4',good:false,badge:'Брак · Не берём',text:'Слишком короткое видео — в среднем подложки должны длиться от 6 до 12 секунд, чтобы на них можно было нормально смонтировать ролик.'}
 ];
 const shotIcons='<svg class="shot-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><svg class="shot-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>';
+const shotMute='<button type="button" class="shot-mute" aria-label="Выключить звук"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="shot-sound" d="M15.5 9a4.2 4.2 0 010 6M18 6.5a8 8 0 010 11"/><path class="shot-silent" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>';
+/* hasAudio: видео играет со звуком, появляется кнопка звука. metrics и stats добавляют строку цифр и скриншот статистики. */
 function shotShowcase(folder,examples) {
-  return '<div class="shot-grid">'+examples.map(({file,good,badge,text})=>
-    '<figure class="shot-card"><div class="shot-player"><video muted playsinline disablepictureinpicture preload="metadata" aria-label="'+badge+'" poster="assets/'+folder+'/'+file.replace('.mp4','.jpg')+'" src="assets/'+folder+'/'+file+'"></video>'+
+  return '<div class="shot-grid'+(examples.some(item=>item.stats)?' is-wide':'')+'">'+examples.map(({file,good,badge,text,hasAudio,metrics,stats})=>
+    '<figure class="shot-card"><div class="shot-player"><video '+(hasAudio?'data-audio':'muted')+' playsinline disablepictureinpicture preload="metadata" aria-label="'+badge+'" poster="assets/'+folder+'/'+file.replace('.mp4','.jpg')+'" src="assets/'+folder+'/'+file+'"></video>'+(hasAudio?shotMute:'')+
     '<div class="shot-bar"><button type="button" class="shot-toggle" aria-label="Воспроизвести">'+shotIcons+'</button><span class="shot-progress" aria-hidden="true"><i></i></span>'+
     '<button type="button" class="shot-expand" aria-label="Открыть на весь экран: '+badge+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></button></div></div>'+
-    '<figcaption><strong class="shot-badge '+(good?'is-good':'is-bad')+'">'+badge+'</strong><p>'+text+'</p></figcaption></figure>').join('')+'</div>';
+    '<figcaption><strong class="shot-badge '+(good?'is-good':'is-bad')+'">'+badge+'</strong><p>'+text+'</p>'+(metrics?'<strong class="shot-metrics">'+metrics+'</strong>':'')+
+    (stats?'<button type="button" class="secondary shot-stats" data-m3-zoom="assets/'+folder+'/'+stats+'" data-m3-zoom-cap="Статистика: '+badge+'">Скриншот статистики</button>':'')+'</figcaption></figure>').join('')+'</div>';
+}
+function pauseVideos(except) {
+  document.querySelectorAll('video').forEach(video=>{if(video!==except)video.pause();});
 }
 function toggleShot(video) {
   if (!video.paused) return video.pause();
-  document.querySelectorAll('.shot-player video').forEach(other=>{if(other!==video)other.pause();});
+  pauseVideos(video);
   video.play().catch(error=>{if(error.name!=='AbortError')toast('Не получилось запустить видео. Попробуй ещё раз.');});
 }
 /* Просмотр видео в том же оформлении, что и лайтбокс скриншотов главы 3 (.m3-lb). */
 let shotBox=null;
 function openShot(button) {
   closeShot();
-  const source=button.closest('.shot-player').querySelector('video'), caption=source.getAttribute('aria-label');
+  const source=button.closest('.shot-player').querySelector('video'), caption=source.getAttribute('aria-label'), hasAudio=source.hasAttribute('data-audio');
   source.pause();
   const el=document.createElement('div');
   el.className='m3-lb shot-lb';
   el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Видео: '+caption);
   el.innerHTML='<div class="m3-lb-top"><span></span><button type="button" class="m3-lb-close" aria-label="Закрыть">×</button></div>'+
-    '<div class="m3-lb-stage"><div class="shot-player"><video muted playsinline loop disablepictureinpicture aria-label="'+esc(caption)+'" poster="'+source.getAttribute('poster')+'" src="'+source.getAttribute('src')+'"></video>'+
-    '<button type="button" class="shot-toggle" aria-label="Воспроизвести">'+shotIcons+'</button></div></div><p class="m3-lb-cap">'+esc(caption)+'</p>';
+    '<div class="m3-lb-stage"><div class="shot-player"><video '+(hasAudio?'data-audio':'muted')+' playsinline loop disablepictureinpicture aria-label="'+esc(caption)+'" poster="'+source.getAttribute('poster')+'" src="'+source.getAttribute('src')+'"></video>'+
+    '<button type="button" class="shot-toggle" aria-label="Воспроизвести">'+shotIcons+'</button>'+(hasAudio?shotMute:'')+'</div></div><p class="m3-lb-cap">'+esc(caption)+'</p>';
   const video=el.querySelector('video');
+  if(hasAudio)video.muted=source.muted;
   video.addEventListener('loadedmetadata',()=>el.style.setProperty('--shot-ratio',video.videoWidth/video.videoHeight));
   el.addEventListener('click',event=>{
     if(event.target.closest('.m3-lb-close')||!event.target.closest('.shot-player,.m3-lb-cap'))closeShot();
@@ -253,7 +284,9 @@ function closeShot() {
   if(!shotBox)return;
   const {el,button}=shotBox;
   shotBox=null;
-  el.querySelector('video').pause();
+  const video=el.querySelector('video'), source=button.closest('.shot-player').querySelector('video');
+  video.pause();
+  source.muted=video.muted;
   el.remove();
   document.documentElement.classList.remove('m3-lb-lock');
   if(button.isConnected)button.focus({preventScroll:true});
@@ -318,6 +351,7 @@ function workshopPractice(i) {
   let html;
   if (i===18) html=bankForm();
   else if (i===19) html=takeForm();
+  else if (i===20) html=facelessFields.map(([key,label,hint])=>field(key,label,hint)).join('');
   else if (i===23) html=montagePairsForm();
   else if (pair) html='<p class="note">В предпросмотре уже есть хук из выбранной пары. Если нужно, уточни его здесь.</p>'+
     area(montagePairKey(pair,'montageHook'),'Моя правка хука (необязательно)','Запиши новый вариант хука.');
@@ -341,7 +375,7 @@ function workshopPractice(i) {
   } else if (i===34) html='<button class="secondary" data-open-calendar-day-one>Заполнить первый день в календаре</button>';
   else if (i===39) html=experimentFields.map(([key,label,hint])=>area(key,label,hint)).join('');
   else html=area('answer_'+i,w.label,w.hint);
-  if ([18,19,27,28,34,36].includes(i) && hasValue(legacy)) html += area('answer_'+i,'Мой ранее сохранённый результат');
+  if ([18,19,20,27,28,34,36].includes(i) && hasValue(legacy)) html += area('answer_'+i,'Мой ранее сохранённый результат');
   if ((i===23||i===39||pair)&&hasValue(legacy)){
     html+=detail('Ранее сохранённый ответ',area('answer_'+i,'Мой прежний ответ'));
   }
@@ -358,6 +392,10 @@ function workshopIssue(i) {
   if (i===19) {
     const n=takeShots.findIndex(([key])=>!hasValue(f[key]));
     return n<0 ? null : [takeShots[n][0],'Видео '+(n+1)+': запиши, что снял и где.'];
+  }
+  if (i===20) {
+    const missing=facelessFields.find(([key])=>!hasValue(f[key]));
+    return missing ? [missing[0],missing[4]] : null;
   }
   if (i===23){
     if(old&&!hasValue(f.montagePair)&&!montagePairNumbers.some(n=>montagePairText(n,f)))return null;
@@ -451,6 +489,10 @@ function evidence(i) {
     takeShots.forEach(([key],n)=>{if(hasValue(f[key]))lines.push('Видео '+(n+1)+': '+f[key]);});
     if(lines.length&&hasValue(f.answer_19))lines.push('Ранее сохранённый ответ:');
   }
+  if (i===20) {
+    facelessFields.forEach(([key,,,short])=>{if(hasValue(f[key]))lines.push(short+': '+f[key]);});
+    if(lines.length&&hasValue(f.answer_20))lines.push('Ранее сохранённый ответ:');
+  }
   if(i===23){
     const selected=selectedMontagePair(f);
     for(const n of montagePairNumbers){
@@ -530,7 +572,7 @@ function carried(items) {
   }).join('');
 }
 const outcomeSources = [
-  [['Найденные видео',18],['Снятые видео',19],['Фрагменты для монтажа',22]],
+  [['Найденные видео',18],['Снятые видео',19],['Идеи без лица',20],['Фрагменты для монтажа',22]],
   [['Пары для монтажа',23],['Результат проверки экспорта',27],['Мой ролик или черновик',28]],
   [['Выбранный режим',30],['Окна публикаций',32],['Первый день календаря',34]],
   [['Видеобанк',23],['Моя публикация',28],['Ритм работы',32],['Следующий эксперимент',39]]
@@ -540,9 +582,8 @@ function workshopTools(i) {
   let body='';
   if (i===18) body+=block('Если в телефоне пусто или блог без лица',stockGuide())+block('Разбор на примерах',shotShowcase('ch4-m1',shotExamples));
   if (i===19) body+=takeCallout()+block('Разбор на примерах',shotShowcase('ch4-m2',takeExamples));
-  if (i===20) body+=block('Материал для тренировки',clipPlayer());
-  if (i===20) body+=block('Если берёшь кадр со стока','<p>Открой условия площадки и страницу выбранного клипа. Сохрани обе ссылки вместе с именем файла.</p><div class="actions">'+
-    actionLink('https://www.pexels.com/license/','Лицензия Pexels')+actionLink('https://pixabay.com/service/license-summary/','Лицензия Pixabay')+'</div>');
+  if (i===20) body+=facelessCallout()+block('Как единый стиль выглядит в профиле',profileGrid())+
+    block('Разбор на примерах','<p>Эти видео идут со звуком: музыка здесь тоже часть настроения.</p>'+shotShowcase('ch4-m3',facelessExamples));
   if (i===22) body+=trimTool();
   if (i===23 || i===29 || i===35 || i===41) body+=block(i===41?'Мои результаты за курс':'Что уже готово',carried(outcomeSources[Math.floor(i/6)-3]));
   if (i===24){
@@ -623,10 +664,12 @@ document.addEventListener('input',event=>{
   }
 });
 document.addEventListener('click',event=>{
+  if(event.target.closest?.('[data-m3-zoom]'))pauseVideos();
   const player=event.target.closest?.('.shot-player');
   if(!player)return;
   const expand=event.target.closest('.shot-expand');
   if(expand)openShot(expand);
+  else if(event.target.closest('.shot-mute')){const video=player.querySelector('video');video.muted=!video.muted;}
   else if(event.target.closest('video,.shot-toggle'))toggleShot(player.querySelector('video'));
 });
 document.addEventListener('contextmenu',event=>{if(event.target.closest?.('.shot-player'))event.preventDefault();});
@@ -638,7 +681,13 @@ document.addEventListener('keydown',event=>{
     event.preventDefault();buttons[(at+(event.shiftKey?-1:1)+buttons.length)%buttons.length].focus();
   }
 });
-window.addEventListener('popstate',closeShot);
+window.addEventListener('popstate',()=>{closeShot();m3LbClose();});
+document.addEventListener('volumechange',event=>{
+  const player=event.target.closest?.('.shot-player'), button=player?.querySelector('.shot-mute');
+  if(!button)return;
+  player.classList.toggle('is-muted',event.target.muted);
+  button.setAttribute('aria-label',event.target.muted?'Включить звук':'Выключить звук');
+},true);
 for(const type of ['play','pause'])document.addEventListener(type,event=>{
   const player=event.target.closest?.('.shot-player');
   if(!player)return;

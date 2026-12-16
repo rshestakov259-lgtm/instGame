@@ -35,7 +35,6 @@ const answers = {
   8: 'https://www.instagram.com/reel/KadrQA01/',
   9: 'Конкурент делает читаемые книжные обложки.',
   12: 'Сравни размер и контраст заголовков.',
-  21: 'Использую своё видео с обложкой книги.',
   22: 'Снимаю крупный план обложки в мягком свете.',
   23: 'Выбираю отрезок 00:03–00:09.',
   25: 'Импортировал исходник и вырезал отрезок 00:03–00:09.',
@@ -309,7 +308,49 @@ async function walkCourse(page, baseURL, runName, issues, decodeMp4) {
           await capture('chapter-4-mission-20', app.locator('#lesson-practice'));
           break;
         }
+        case 21: {
+          const card = app.locator('.shot-card').first();
+          const video = card.locator('video');
+          const playing = target => target.evaluate(el => !el.paused);
+          assert.equal(await app.locator('video[data-audio]').count(), 3);
+          assert.equal(await video.evaluate(el => el.muted), false);
+          await card.locator('.shot-toggle').click();
+          await page.waitForFunction(() => !document.querySelector('.shot-card video').paused);
+          await card.locator('.shot-mute').click();
+          assert.equal(await video.evaluate(el => el.muted), true);
+          await card.getByRole('button', { name: 'Включить звук' }).click();
+          assert.equal(await video.evaluate(el => el.muted), false);
+          await card.locator('.shot-expand').click();
+          const lightbox = page.locator('.shot-lb');
+          await lightbox.waitFor();
+          assert.equal(await playing(video), false);
+          assert.equal(await lightbox.locator('video').evaluate(el => !el.muted && !el.controls), true);
+          await lightbox.locator('.shot-mute').click();
+          assert.equal(await lightbox.locator('video').evaluate(el => el.muted), true);
+          await page.keyboard.press('Escape');
+          await lightbox.waitFor({ state: 'detached' });
+          assert.equal(await video.evaluate(el => el.muted), true);
+          const image = page.locator('.m3-lb:not(.shot-lb)');
+          const zooms = app.locator('[data-m3-zoom]');
+          assert.equal(await zooms.count(), 4);
+          for (let n = 0; n < 4; n++) {
+            const src = await zooms.nth(n).getAttribute('data-m3-zoom');
+            await zooms.nth(n).click();
+            await image.waitFor();
+            assert.equal(await image.locator('img').getAttribute('src'), src);
+            await image.locator('img').evaluate(el => el.decode());
+            if (n === 0) await image.locator('.m3-lb-close').click();
+            else if (n === 1) await page.mouse.click(4, 300);
+            else await page.keyboard.press('Escape');
+            await image.waitFor({ state: 'hidden' });
+          }
+          await fill('facelessStyle', 'Стоки, чёрно-белый фильтр');
+          for (let n = 1; n <= 3; n++) await fill('facelessShot' + n, `Книга ${n} у моря — спокойная история`);
+          await capture('chapter-4-mission-21', app.locator('#lesson-practice'));
+          break;
+        }
         case 24:
+          await text(app, /Идеи без лица[\s\S]*Формат и стиль: Стоки, чёрно-белый фильтр[\s\S]*Видео 3: Книга 3 у моря/);
           for (const [index, pair] of pairs.entries()) {
             for (const [key, value] of Object.entries(pair)) await fill(`pair_${index + 1}_${key}`, value);
           }

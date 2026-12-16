@@ -109,7 +109,7 @@ test('every workshop mission renders its route, example and actual student deliv
   for(let i=18;i<42;i++){
     a.run(`render(${i},'none')`);
     const html=a.run('app.innerHTML');
-    assert.ok(html.includes('Как я это делаю') && html.includes(i<20?'Разбор на примерах':'Разобрать на примере') && html.includes('Твоя практика'));
+    assert.ok(html.includes('Как я это делаю') && html.includes(i<21?'Разбор на примерах':'Разобрать на примере') && html.includes('Твоя практика'));
     assert.ok(html.includes('data-field="check_'+i+'"'));
     assert.equal((html.match(/class="work-steps"/g)||[]).length>=1,true);
   }
@@ -211,6 +211,39 @@ test('old mission 20 shooting plan stays valid, editable and exported next to ne
   a.run("state.fields.takeShot1='Кофе, 14 сек'");
   assert.equal(a.run('evidence(19)'),'Видео 1: Кофе, 14 сек\nРанее сохранённый ответ:\nСреда, 14:00. У окна');
   assert.match(a.run('materialText()'),/Среда, 14:00\. У окна/);
+});
+test('mission 21 shows the profile grid and three videos with sound, real metrics and stats screenshots',()=>{
+  const a=app({},'#mission/21'), html=a.ctx.document.querySelector('#app').innerHTML;
+  const videos=[...html.matchAll(/<video ([^>]*)>/g)].map(m=>m[1]);
+  assert.deepEqual(videos.map(v=>/src="([^"]+)"/.exec(v)[1]),[1,2,3].map(n=>'assets/ch4-m3/faceless-'+n+'.mp4'));
+  for(const v of videos){assert.match(v,/^data-audio playsinline/);assert.doesNotMatch(v,/muted|controls/);}
+  assert.equal((html.match(/class="shot-mute"/g)||[]).length,3);
+  const images=[...html.matchAll(/data-m3-zoom="([^"]+)"/g)].map(m=>m[1]);
+  assert.deepEqual(images,['profile-grid','faceless-1-stats','faceless-2-stats','faceless-3-stats'].map(n=>'assets/ch4-m3/'+n+'.jpg'));
+  for(const file of [...images,...videos.map(v=>/poster="([^"]+)"/.exec(v)[1])])assert.ok(fs.existsSync(require('node:path').join(__dirname,'../dist',file)),file);
+  for(const value of ['4,99 млн','65,2 тыс.','2 185','2,95 млн','17,9 тыс.','2 347','3,2 млн','92,3 тыс.','1 673','Кому подходит формат без лица','<em>Пример из моей практики:</em>'])assert.ok(html.includes(value),value);
+  assert.doesNotMatch(html,/book-cover|Материал для тренировки|\*\*|выхлоп|залета|пресет|обкат|data-field="answer_20"/i);
+  for(const m of [19,20]){a.run('render('+(m-1)+')');assert.doesNotMatch(a.ctx.document.querySelector('#app').innerHTML,/shot-mute|data-audio/);}
+});
+test('mission 21 requires a format and three ideas, keeps the old answer and reaches mission 24, backpack and export',async()=>{
+  const a=app({fields:{check_20:true}},'#mission/21');
+  for(const [key,value] of [['facelessStyle','Стоки <ч/б>'],['facelessShot1','Рыбак'],['facelessShot2','Дорога'],['facelessShot3','Кофе']]){
+    await a.input(key,'  ');
+    assert.equal(a.run('invalidField(20)[0]'),key);
+    await a.input(key,value);
+  }
+  assert.equal(a.run('valid(20)'),true);
+  a.run('render(23)');
+  assert.match(a.ctx.document.querySelector('#app').innerHTML,/Идеи без лица<\/strong><p>Формат и стиль: Стоки &lt;ч\/б&gt;\nВидео 1: Рыбак\nВидео 2: Дорога\nВидео 3: Кофе<\/p>/);
+  assert.match(a.run('materialText()'),/Формат и стиль: Стоки <ч\/б>\nВидео 1: Рыбак/);
+  a.run('render("materials","none")');
+  assert.match(a.ctx.document.querySelector('#app').innerHTML,/Видео 3: Кофе/);
+  const old=app({done:[20],fields:{check_20:true,answer_20:'Три старых сюжета'}},'#mission/21');
+  assert.equal(old.run('valid(20)'),true);
+  assert.equal(old.run('evidence(20)'),'Три старых сюжета');
+  assert.match(old.run('workshopPractice(20)'),/data-field="facelessShot3"[\s\S]*data-field="answer_20"/);
+  old.run("state.fields.facelessStyle='Со спины'");
+  assert.equal(old.run('evidence(20)'),'Формат и стиль: Со спины\nРанее сохранённый ответ:\nТри старых сюжета');
 });
 test('mission 24 requires three complete pairs and carries the selected card into the Edits mission',async()=>{
   const a=app({},'#mission/24');
